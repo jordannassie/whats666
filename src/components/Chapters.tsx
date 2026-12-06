@@ -5,14 +5,12 @@ import { chapters, gospelPoints, kindLabel } from "@/content/site";
 import { DecideButton } from "@/components/prayer";
 import { prefersReducedMotion } from "@/lib/scroll";
 
-const firstChapter = chapters[0]?.id ?? null;
-
 function isChapter(id: string) {
   return chapters.some((chapter) => chapter.id === id);
 }
 
 export function Chapters() {
-  const [openId, setOpenId] = useState<string | null>(firstChapter);
+  const [openId, setOpenId] = useState<string | null>(null);
   const previousOpen = useRef<string | null | undefined>(undefined);
 
   useEffect(() => {

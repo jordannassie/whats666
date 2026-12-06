@@ -56,7 +56,7 @@ export function Hero() {
         <h1>
           What&apos;s <span className="lime">666?</span>
         </h1>
-        <p className="hero-kicker">The Gospel for an AI Generation.</p>
+        <p className="hero-kicker">It Was Foretold.</p>
         <p className="hero-lead">
           <span>Humanity is preparing for the arrival of superintelligence.</span>
           <span>Are you preparing for the return of Jesus Christ?</span>

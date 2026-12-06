@@ -22,7 +22,7 @@ const sans = Inter({
 });
 
 const description =
-  "The gospel for an AI generation. What is 666, what is the mark of the beast, and why Jesus Christ is still the answer.";
+  "It Was Foretold. What is 666, what is the mark of the beast, and why Jesus Christ is still the answer.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
@@ -43,7 +43,7 @@ export const metadata: Metadata = {
         url: "/images/og.jpg",
         width: 1200,
         height: 630,
-        alt: "What's 666? The gospel for an AI generation.",
+        alt: "What's 666? It Was Foretold.",
       },
     ],
   },

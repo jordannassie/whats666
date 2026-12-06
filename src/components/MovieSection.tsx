@@ -16,7 +16,7 @@ export function MovieSection() {
     <section className="movie" id="movie" aria-labelledby="movie-title">
       <p className="kicker">The movie</p>
       <h2 id="movie-title">What&apos;s 666?</h2>
-      <p className="movie-lead">The gospel for an AI generation.</p>
+      <p className="movie-lead">It Was Foretold.</p>
       <div className="movie-frame">
         <video
           ref={videoRef}

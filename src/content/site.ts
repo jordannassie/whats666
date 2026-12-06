@@ -1,5 +1,5 @@
 export const siteName = "Whats666.com";
-export const tagline = "The Gospel for an AI Generation.";
+export const tagline = "It Was Foretold.";
 export const siteUrl =
   process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/$/, "") || "https://whats666.com";
 export const nextStepUrl = "https://1billion.org";
