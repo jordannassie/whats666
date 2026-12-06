@@ -359,7 +359,21 @@ html.lock-scroll body {
 }
 
 .play {
-  display: inline-block;
+  display: inline-flex;
+  align-items: center;
+}
+
+.play svg {
+  width: 0.9em;
+  height: 0.9em;
+  display: block;
+}
+
+.video-play svg {
+  width: 16px;
+  height: 16px;
+  margin-left: 2px;
+  display: block;
 }
 
 .angle-btn:hover .play,
@@ -1347,6 +1361,14 @@ html.lock-scroll body {
     display: inline-flex;
   }
 
+  .site-header .wordmark-name {
+    font-size: 2rem;
+  }
+
+  .site-header .wordmark-tag {
+    font-size: 0.68rem;
+  }
+
   .mobile-nav {
     position: fixed;
     z-index: 39;
@@ -1403,10 +1425,6 @@ html.lock-scroll body {
 @media (max-width: 720px) {
   .header-bar {
     padding-inline: 0.9rem;
-  }
-
-  .wordmark-name {
-    font-size: 1.25rem;
   }
 
   .hero {

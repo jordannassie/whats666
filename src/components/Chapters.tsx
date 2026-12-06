@@ -149,7 +149,9 @@ export function Chapters() {
                 {chapter.video ? (
                   <div className="video-slot">
                     <span className="video-play" aria-hidden="true">
-                      ▶
+                      <svg viewBox="0 0 24 24">
+                        <path d="M9 6.5v11l9-5.5-9-5.5Z" fill="currentColor" />
+                      </svg>
                     </span>
                     <p>
                       <strong>Video coming.</strong> Interviews and verified research
