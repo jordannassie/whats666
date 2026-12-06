@@ -874,6 +874,80 @@ html.lock-scroll body {
   line-height: 1;
 }
 
+.faq {
+  width: min(860px, calc(100% - 2rem));
+  margin: 1.5rem auto 4rem;
+}
+
+.faq-item {
+  border-top: 1px solid rgba(166, 255, 0, 0.28);
+  scroll-margin-top: calc(var(--header) + 12px);
+}
+
+.faq-item:last-child {
+  border-bottom: 1px solid rgba(166, 255, 0, 0.28);
+}
+
+.faq-item h3 {
+  margin: 0;
+}
+
+.faq-item button {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 2.6rem 1fr auto;
+  gap: 0.85rem;
+  align-items: center;
+  padding: 1.15rem 0.15rem;
+  background: none;
+  border: 0;
+  color: var(--white);
+  text-align: left;
+  cursor: pointer;
+  font-family: var(--font-display), sans-serif;
+  font-style: italic;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: -0.02em;
+  font-size: clamp(1.35rem, 2.6vw, 2.05rem);
+  line-height: 0.95;
+}
+
+.faq-item button:hover .faq-title,
+.faq-item button:focus-visible .faq-title {
+  color: var(--lime);
+}
+
+.faq-item button:focus-visible {
+  outline: 2px solid var(--lime);
+  outline-offset: 3px;
+}
+
+.faq-num,
+.faq-icon {
+  color: var(--lime);
+}
+
+.faq-icon {
+  font-size: 1.7rem;
+  line-height: 1;
+}
+
+.faq-panel {
+  padding: 0.15rem 0 1.5rem;
+}
+
+.faq-panel .chapter-media {
+  min-height: 0;
+  max-height: 280px;
+  margin-bottom: 1.2rem;
+}
+
+.faq-panel .chapter-media img {
+  min-height: 0;
+  height: 280px;
+}
+
 .chapter p,
 .plain p,
 .plain li {
@@ -1210,7 +1284,8 @@ html.lock-scroll body {
 
   .hero-copy .angle-btn,
   .gospel-band .angle-btn,
-  .chapter .angle-btn {
+  .chapter .angle-btn,
+  .faq-panel .angle-btn {
     width: 100%;
   }
 

@@ -3,10 +3,14 @@ export function prefersReducedMotion() {
 }
 
 export function scrollToId(id: string) {
-  const target = document.getElementById(id);
-  if (!target) return;
-  target.scrollIntoView({
-    behavior: prefersReducedMotion() ? "auto" : "smooth",
-    block: "start",
-  });
+  window.dispatchEvent(new CustomEvent("whats666:open", { detail: id }));
+  const scroll = () => {
+    const target = document.getElementById(id);
+    if (!target) return;
+    target.scrollIntoView({
+      behavior: prefersReducedMotion() ? "auto" : "smooth",
+      block: "start",
+    });
+  };
+  requestAnimationFrame(() => requestAnimationFrame(scroll));
 }
