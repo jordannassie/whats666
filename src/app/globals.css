@@ -949,10 +949,58 @@ html.lock-scroll body {
 }
 
 .chapter-thumb {
+  position: relative;
+  display: block;
   width: 220px;
   aspect-ratio: 16 / 9;
-  object-fit: cover;
   clip-path: polygon(8% 0, 100% 0, 92% 100%, 0 100%);
+}
+
+.chapter-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.thumb-play {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: 46px;
+  height: 46px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--lime);
+  color: #000;
+  box-shadow: 0 0 14px rgba(166, 255, 0, 0.45);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.thumb-play svg {
+  width: 18px;
+  height: 18px;
+  margin-left: 2px;
+}
+
+.chapter-toggle:hover .thumb-play,
+.chapter-toggle:focus-visible .thumb-play {
+  transform: scale(1.08);
+  box-shadow: 0 0 20px rgba(166, 255, 0, 0.8);
+}
+
+.thumb-time {
+  position: absolute;
+  right: 12%;
+  bottom: 0.35rem;
+  padding: 0.08rem 0.32rem;
+  background: rgba(0, 0, 0, 0.72);
+  color: #fff;
+  font-family: var(--font-sans), Inter, sans-serif;
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  line-height: 1.3;
 }
 
 .chapter-topline {

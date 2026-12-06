@@ -88,14 +88,21 @@ export function Chapters() {
                   aria-controls={panelId}
                   onClick={() => setOpenId(open ? null : chapter.id)}
                 >
-                  <img
-                    className="chapter-thumb"
-                    src={chapter.image}
-                    alt=""
-                    width={1280}
-                    height={720}
-                    loading={index === 0 ? "eager" : "lazy"}
-                  />
+                  <span className="chapter-thumb">
+                    <img
+                      src={chapter.image}
+                      alt=""
+                      width={1280}
+                      height={720}
+                      loading={index === 0 ? "eager" : "lazy"}
+                    />
+                    <span className="thumb-play" aria-hidden="true">
+                      <svg viewBox="0 0 24 24">
+                        <path d="M9 6.5v11l9-5.5-9-5.5Z" fill="currentColor" />
+                      </svg>
+                    </span>
+                    <span className="thumb-time" aria-hidden="true">2:00</span>
+                  </span>
                   <span className="chapter-copy">
                     <span className="chapter-topline">
                       <span className="faq-num">{chapter.number}</span>
