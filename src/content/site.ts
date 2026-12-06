@@ -47,8 +47,8 @@ export const chapters: Chapter[] = [
     kind: "documented",
     summary:
       "Artificial intelligence already writes, sees, speaks, and uses software. Those are public facts. A superintelligence that could outthink people across most work is still a forecast, not a finished fact, and the chapters ahead ask what that forecast might mean.",
-    image: "/images/chapter-rise.webp",
-    imageAlt: "Earth at night, its cities joined by a web of green light.",
+    image: "/images/chapter-rise-field.webp",
+    imageAlt: "Soldiers on an airfield at night, looking at a phone that shows the Earth.",
     paragraphs: [
       "Artificial intelligence already writes, sees, speaks, and uses software. Those are public, everyday facts. Superintelligence is a further claim: a system that could outthink people across most intellectual work, not only in one narrow task.",
       "No such system is established today. Laboratories disagree about how far the current path goes and how fast it moves. This chapter is the place those sourced findings will live once they are checked. Until then, the honest statement is simple. The tools are real. A greater-than-human mind is still a forecast, not a finished fact.",
@@ -63,8 +63,8 @@ export const chapters: Chapter[] = [
     kind: "concern",
     summary:
       "People who build these systems have warned that they may be hard to steer, and that a few companies could hold unusual power. That warning is a widely discussed concern, not a settled result. If a power that hard to direct ever arrived, the next question is whether anyone could still hold it.",
-    image: "/images/chapter-warnings-hall.webp",
-    imageAlt: "A dark laboratory where silhouettes face walls of green waveforms.",
+    image: "/images/chapter-warnings-brief.webp",
+    imageAlt: "Three officers in a briefing room looking at a laptop.",
     paragraphs: [
       "People who build advanced AI have said in public that these systems may be hard to steer, and that a few companies could hold unusual power. That concern is widely discussed. It is not the same as a settled scientific result.",
       "This site will not invent quotations, papers, or interview clips to make the warning sound heavier. Named sources will be added here when they have been verified. Until then, read the concern as a concern.",
@@ -80,8 +80,8 @@ export const chapters: Chapter[] = [
     kind: "question",
     summary:
       "Could humanity build something it cannot reliably direct? Engineers still disagree about safeguards and shutdown. Jesus said those days of great trouble would be cut short for the sake of the elect — a mercy beside an open question, not a claim that the verse was written about software.",
-    image: "/images/chapter-control-lever.webp",
-    imageAlt: "A hand on a glowing green lever inside a vast machine hall.",
+    image: "/images/chapter-control-hand.webp",
+    imageAlt: "A soldier's hand letting go of a metal lever inside a vehicle.",
     paragraphs: [
       "Could people build something they cannot reliably direct? That question is open. Engineers argue about safeguards, shutdown, and who is accountable when a system acts at a scale no team can review line by line.",
       "Scripture is not a technical manual, and it should not be forced into one. Jesus did say that the days of great trouble would be cut short, for the sake of the elect, or no one would survive them. Some readers ask whether a world of fragile, concentrated technology makes that mercy easier to understand. That is a question posed beside the text. It is not a claim that the verse was written about software.",
@@ -99,8 +99,8 @@ export const chapters: Chapter[] = [
     kind: "interpretation",
     summary:
       "Long before any machine, Scripture names the devil as the deceiver of the whole world. A speaking tool can carry a lie, but it does not become the source of the lie. An age that asks machines for truth may be easier to mislead — an application of the verse, not its original setting.",
-    image: "/images/chapter-deception-serpent.webp",
-    imageAlt: "A crowd with raised hands before a serpent of green light.",
+    image: "/images/chapter-deception-hall.webp",
+    imageAlt: "Soldiers seated in an auditorium, facing a dark screen.",
     paragraphs: [
       "The Bible names the devil as the deceiver of the whole world. Deception is personal and spiritual before it is technical. A lying machine is still a tool in a moral world. The source of the lie is older than any computer.",
       "An age that asks machines for truth can be easier to mislead. That is an application, not the original setting of the verse. The verse stands without our century. Our century does not get to edit it.",
@@ -158,8 +158,8 @@ export const chapters: Chapter[] = [
     kind: "interpretation",
     summary:
       "In the vision the world worships the beast and asks who can make war with him, as if a created power were final. That boast is part of the deception. Revelation does not end there: heaven opens, and the one called Faithful and True makes war.",
-    image: "/images/chapter-war-light.webp",
-    imageAlt: "A kneeling crowd before a dark tower as gold light breaks the sky.",
+    image: "/images/chapter-war-dawn.webp",
+    imageAlt: "Soldiers kneeling on an airfield at dawn.",
     paragraphs: [
       "The world in John’s vision worships the beast and asks who is able to make war with him. The question is part of the deception. It treats a created power as if it were final.",
       "Revelation does not end on that boast. Heaven opens. The rider called Faithful and True judges and makes war. The beast is not the last word. Jesus is.",
@@ -299,8 +299,8 @@ export const featured = [
     id: "rise",
     number: "01",
     title: "The Rise of Superintelligence",
-    image: "/images/chapter-rise.webp",
-    alt: "Earth from space, cities linked by green light.",
+    image: "/images/chapter-rise-field.webp",
+    alt: "Soldiers on an airfield at night looking at a phone.",
   },
   {
     id: "beast",
