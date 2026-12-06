@@ -1,60 +1,15 @@
-import Image from "next/image";
+import { Chapters } from "@/components/Chapters";
+import { FeaturedCards } from "@/components/FeaturedCards";
+import { GospelBand } from "@/components/GospelBand";
+import { Hero } from "@/components/Hero";
 
-export default function Home() {
-  const siteName = process.env.NEXT_PUBLIC_SITE_NAME ?? "whats666";
-  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";
-  const serverEnvReady = Boolean(process.env.EXAMPLE_SERVER_KEY);
-
+export default function HomePage() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            {siteName}
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Next.js app configured for Netlify. Public values come from{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              NEXT_PUBLIC_
-            </code>{" "}
-            environment variables. Server-only values stay off the client.
-          </p>
-          <dl className="grid gap-3 text-sm leading-6 text-zinc-600 dark:text-zinc-400">
-            <div>
-              <dt className="font-medium text-zinc-950 dark:text-zinc-50">
-                Public site URL
-              </dt>
-              <dd>{siteUrl}</dd>
-            </div>
-            <div>
-              <dt className="font-medium text-zinc-950 dark:text-zinc-50">
-                Server env
-              </dt>
-              <dd>
-                {serverEnvReady
-                  ? "EXAMPLE_SERVER_KEY is set"
-                  : "EXAMPLE_SERVER_KEY is not set"}
-              </dd>
-            </div>
-          </dl>
-        </div>
-        <a
-          className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[180px]"
-          href="https://nextjs.org/docs"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Documentation
-        </a>
-      </main>
-    </div>
+    <main id="content">
+      <Hero />
+      <FeaturedCards />
+      <GospelBand />
+      <Chapters />
+    </main>
   );
 }
