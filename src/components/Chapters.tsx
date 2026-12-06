@@ -53,7 +53,6 @@ export function Chapters() {
   return (
     <section className="presentation" id="presentation">
       <div className="presentation-intro">
-        <p className="kicker">The Prophecy</p>
         <h2>
           What is <span className="lime">666?</span>
         </h2>
@@ -64,21 +63,17 @@ export function Chapters() {
         </p>
         <p>Its number is 666.</p>
         <p>
-          Today, humanity is racing to create artificial superintelligence — an
-          intelligence that could surpass our own.
-        </p>
-        <p>
+          Today, humanity is racing to create artificial superintelligence.
           Could this technology become part of the beast system described in
           Revelation?
         </p>
-        <p>What does this mean for humanity, and what does it mean for you?</p>
         <p>
-          Explore the prophecy, the rise of artificial intelligence, and the
-          promise of Jesus Christ&apos;s return.
+          Discover what the Bible reveals about the future of humanity and the
+          return of Jesus Christ.
         </p>
       </div>
       <div className="faq">
-        {chapters.map((chapter) => {
+        {chapters.map((chapter, index) => {
           const open = openId === chapter.id;
           const panelId = `${chapter.id}-panel`;
           return (
@@ -90,29 +85,43 @@ export function Chapters() {
               <h3>
                 <button
                   type="button"
+                  className="chapter-toggle"
                   aria-expanded={open}
                   aria-controls={panelId}
                   onClick={() => setOpenId(open ? null : chapter.id)}
                 >
-                  <span className="faq-num">{chapter.number}</span>
-                  <span className="faq-title">{chapter.title}</span>
-                  <span className="faq-icon" aria-hidden="true">
-                    {open ? "–" : "+"}
+                  <img
+                    className="chapter-thumb"
+                    src={chapter.image}
+                    alt=""
+                    width={1280}
+                    height={720}
+                    loading={index === 0 ? "eager" : "lazy"}
+                  />
+                  <span className="chapter-copy">
+                    <span className="chapter-topline">
+                      <span className="faq-num">{chapter.number}</span>
+                      <span className="faq-title">{chapter.title}</span>
+                      <span className="faq-icon" aria-hidden="true">
+                        {open ? "–" : "+"}
+                      </span>
+                    </span>
+                    <span className="chapter-summary">{chapter.summary}</span>
                   </span>
                 </button>
               </h3>
-              <div id={panelId} className="faq-panel" hidden={!open}>
+              <div className="faq-collapse">
+                <div id={panelId} className="faq-panel" inert={!open} aria-hidden={!open}>
                 <p className={`kind kind-${chapter.kind}`}>{kindLabel[chapter.kind]}</p>
-                {chapter.image ? (
-                  <div className="chapter-media">
-                    <img
-                      src={chapter.image}
-                      alt={chapter.imageAlt ?? ""}
-                      width={1280}
-                      height={720}
-                    />
-                  </div>
-                ) : null}
+                <div className="faq-hero">
+                  <img
+                    src={chapter.image}
+                    alt={chapter.imageAlt}
+                    width={1280}
+                    height={720}
+                    loading="lazy"
+                  />
+                </div>
                 {chapter.paragraphs.map((paragraph) => (
                   <p key={paragraph}>{paragraph}</p>
                 ))}
@@ -148,6 +157,7 @@ export function Chapters() {
                     I want to follow Jesus
                   </DecideButton>
                 ) : null}
+                </div>
               </div>
             </article>
           );

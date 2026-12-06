@@ -886,8 +886,8 @@ html.lock-scroll body {
 }
 
 .faq {
-  width: min(860px, calc(100% - 2rem));
-  margin: 1.5rem auto 4rem;
+  width: min(1120px, calc(100% - 2rem));
+  margin: 0 auto 4rem;
 }
 
 .faq-item {
@@ -903,11 +903,11 @@ html.lock-scroll body {
   margin: 0;
 }
 
-.faq-item button {
+.chapter-toggle {
   width: 100%;
   display: grid;
-  grid-template-columns: 2.6rem 1fr auto;
-  gap: 0.85rem;
+  grid-template-columns: 220px minmax(0, 1fr);
+  gap: 1.15rem;
   align-items: center;
   padding: 1.15rem 0.15rem;
   background: none;
@@ -915,48 +915,106 @@ html.lock-scroll body {
   color: var(--white);
   text-align: left;
   cursor: pointer;
+  font: inherit;
+}
+
+.chapter-toggle:hover .faq-title,
+.chapter-toggle:focus-visible .faq-title {
+  color: var(--lime);
+}
+
+.chapter-toggle:focus-visible {
+  outline: 2px solid var(--lime);
+  outline-offset: 3px;
+}
+
+.chapter-thumb {
+  width: 220px;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  clip-path: polygon(8% 0, 100% 0, 92% 100%, 0 100%);
+}
+
+.chapter-topline {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: 0.75rem;
+  align-items: center;
+}
+
+.faq-num {
+  color: var(--lime);
+  font-family: var(--font-display), sans-serif;
+  font-style: italic;
+  font-weight: 800;
+  font-size: 1.35rem;
+  line-height: 1;
+}
+
+.faq-title {
   font-family: var(--font-display), sans-serif;
   font-style: italic;
   font-weight: 800;
   text-transform: uppercase;
   letter-spacing: -0.02em;
-  font-size: clamp(1.35rem, 2.6vw, 2.05rem);
+  font-size: clamp(1.2rem, 2.2vw, 1.85rem);
   line-height: 0.95;
 }
 
-.faq-item button:hover .faq-title,
-.faq-item button:focus-visible .faq-title {
-  color: var(--lime);
-}
-
-.faq-item button:focus-visible {
-  outline: 2px solid var(--lime);
-  outline-offset: 3px;
-}
-
-.faq-num,
 .faq-icon {
-  color: var(--lime);
-}
-
-.faq-icon {
+  width: 2.35rem;
+  height: 2.35rem;
+  display: grid;
+  place-items: center;
+  background: var(--lime);
+  color: #000;
+  font-family: var(--font-display), sans-serif;
+  font-weight: 800;
   font-size: 1.7rem;
   line-height: 1;
+  clip-path: polygon(14% 0, 100% 0, 86% 100%, 0 100%);
+}
+
+.chapter-summary {
+  display: block;
+  margin-top: 0.55rem;
+  color: #e8e8e8;
+  font-size: 1.02rem;
+  font-weight: 400;
+  line-height: 1.65;
+}
+
+.faq-collapse {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.45s ease;
+}
+
+.faq-item.is-open .faq-collapse {
+  grid-template-rows: 1fr;
 }
 
 .faq-panel {
-  padding: 0.15rem 0 1.5rem;
+  overflow: hidden;
+  min-height: 0;
 }
 
-.faq-panel .chapter-media {
-  min-height: 0;
-  max-height: 280px;
-  margin-bottom: 1.2rem;
+.faq-item.is-open .faq-panel {
+  padding: 0.15rem 0 1.6rem;
 }
 
-.faq-panel .chapter-media img {
-  min-height: 0;
-  height: 280px;
+.faq-hero {
+  margin: 0.35rem 0 1.25rem;
+  aspect-ratio: 16 / 9;
+  max-height: 460px;
+  overflow: hidden;
+  clip-path: polygon(3% 0, 100% 0, 97% 100%, 0 100%);
+}
+
+.faq-hero img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
 }
 
 .chapter p,
@@ -1317,6 +1375,15 @@ html.lock-scroll body {
   .chapter-media,
   .chapter-media img {
     min-height: 220px;
+  }
+
+  .chapter-toggle {
+    grid-template-columns: 1fr;
+    gap: 0.8rem;
+  }
+
+  .chapter-thumb {
+    width: 100%;
   }
 
   .footer-main,

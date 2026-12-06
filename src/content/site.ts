@@ -22,8 +22,9 @@ export type Chapter = {
   nav: string;
   title: string;
   kind: ChapterKind;
-  image?: string;
-  imageAlt?: string;
+  summary: string;
+  image: string;
+  imageAlt: string;
   paragraphs: string[];
   scripture?: Scripture;
   video?: boolean;
@@ -44,6 +45,8 @@ export const chapters: Chapter[] = [
     nav: "The Rise of Superintelligence",
     title: "The Rise of Artificial Superintelligence",
     kind: "documented",
+    summary:
+      "Artificial intelligence already writes, sees, speaks, and uses software. Those are public facts. A superintelligence that could outthink people across most work is still a forecast, not a finished fact, and the chapters ahead ask what that forecast might mean.",
     image: "/images/card-rise.webp",
     imageAlt: "Earth at night, seen from orbit, with city lights across the planet.",
     paragraphs: [
@@ -58,8 +61,10 @@ export const chapters: Chapter[] = [
     nav: "Warnings from Researchers",
     title: "The Warnings From AI Researchers",
     kind: "concern",
-    image: "/images/hero-ai.webp",
-    imageAlt: "A humanoid machine in profile, traced with green circuitry.",
+    summary:
+      "People who build these systems have warned that they may be hard to steer, and that a few companies could hold unusual power. That warning is a widely discussed concern, not a settled result. If a power that hard to direct ever arrived, the next question is whether anyone could still hold it.",
+    image: "/images/chapter-warnings.webp",
+    imageAlt: "A dark laboratory where silhouettes face walls of green waveforms.",
     paragraphs: [
       "People who build advanced AI have said in public that these systems may be hard to steer, and that a few companies could hold unusual power. That concern is widely discussed. It is not the same as a settled scientific result.",
       "This site will not invent quotations, papers, or interview clips to make the warning sound heavier. Named sources will be added here when they have been verified. Until then, read the concern as a concern.",
@@ -73,6 +78,10 @@ export const chapters: Chapter[] = [
     nav: "Could Humanity Lose Control?",
     title: "Could Humanity Lose Control?",
     kind: "question",
+    summary:
+      "Could humanity build something it cannot reliably direct? Engineers still disagree about safeguards and shutdown. Jesus said those days of great trouble would be cut short for the sake of the elect — a mercy beside an open question, not a claim that the verse was written about software.",
+    image: "/images/chapter-control.webp",
+    imageAlt: "A hand releasing a glowing green control lever in a machine hall.",
     paragraphs: [
       "Could people build something they cannot reliably direct? That question is open. Engineers argue about safeguards, shutdown, and who is accountable when a system acts at a scale no team can review line by line.",
       "Scripture is not a technical manual, and it should not be forced into one. Jesus did say that the days of great trouble would be cut short, for the sake of the elect, or no one would survive them. Some readers ask whether a world of fragile, concentrated technology makes that mercy easier to understand. That is a question posed beside the text. It is not a claim that the verse was written about software.",
@@ -88,6 +97,10 @@ export const chapters: Chapter[] = [
     nav: "Spiritual Deception",
     title: "Spiritual Deception",
     kind: "interpretation",
+    summary:
+      "Long before any machine, Scripture names the devil as the deceiver of the whole world. A speaking tool can carry a lie, but it does not become the source of the lie. An age that asks machines for truth may be easier to mislead — an application of the verse, not its original setting.",
+    image: "/images/chapter-deception.webp",
+    imageAlt: "A crowd facing a great serpent in a dark hall of screens.",
     paragraphs: [
       "The Bible names the devil as the deceiver of the whole world. Deception is personal and spiritual before it is technical. A lying machine is still a tool in a moral world. The source of the lie is older than any computer.",
       "An age that asks machines for truth can be easier to mislead. That is an application, not the original setting of the verse. The verse stands without our century. Our century does not get to edit it.",
@@ -103,6 +116,10 @@ export const chapters: Chapter[] = [
     nav: "The Antichrist",
     title: "The Antichrist",
     kind: "interpretation",
+    summary:
+      "Scripture describes a man who opposes God and sets himself up in the place of God. Christians have long called him the Antichrist, and this page will not name a living person or a technology as him. The passage is about worship taken from God and given to a creature, the kind of ruler a worldwide system would serve.",
+    image: "/images/chapter-antichrist.webp",
+    imageAlt: "A silhouette with raised arms before an empty throne.",
     paragraphs: [
       "Scripture speaks of a man who opposes God and exalts himself into the place of God. Christians have long read this as a final counterfeit ruler, sometimes called the Antichrist or the man of lawlessness.",
       "This page does not point at a living person, a company, or a technology and say, that is him. Guessing names ahead of the text has a long record of being wrong. What the passage does make plain is the nature of the rebellion: worship pulled away from God and placed on a creature.",
@@ -118,6 +135,8 @@ export const chapters: Chapter[] = [
     nav: "The Beast System",
     title: "The Beast System",
     kind: "interpretation",
+    summary:
+      "John sees a beast given a throne and authority over every nation by the dragon. Readers call that worldwide rule, and the worship that comes with it, the beast system. Connecting it to modern networks or governments is interpretation, not the text itself.",
     image: "/images/card-beast.webp",
     imageAlt: "Silhouettes facing a wall of screens in a dark control hall.",
     paragraphs: [
@@ -137,6 +156,10 @@ export const chapters: Chapter[] = [
     nav: "Who Can Make War With the Beast?",
     title: "Who Can Make War With the Beast?",
     kind: "interpretation",
+    summary:
+      "In the vision the world worships the beast and asks who can make war with him, as if a created power were final. That boast is part of the deception. Revelation does not end there: heaven opens, and the one called Faithful and True makes war.",
+    image: "/images/chapter-war.webp",
+    imageAlt: "A kneeling crowd before a dark mountain as heaven opens above.",
     paragraphs: [
       "The world in John’s vision worships the beast and asks who is able to make war with him. The question is part of the deception. It treats a created power as if it were final.",
       "Revelation does not end on that boast. Heaven opens. The rider called Faithful and True judges and makes war. The beast is not the last word. Jesus is.",
@@ -153,6 +176,10 @@ export const chapters: Chapter[] = [
     nav: "The Image of the Beast",
     title: "The Image of the Beast That Speaks",
     kind: "interpretation",
+    summary:
+      "John is shown an image of the beast given breath so that it speaks, and those who refuse to worship it are killed. A machine that talks is not automatically this image, because speech is not the same as the breath of worship. Any likeness to systems that speak and punish dissent is interpretation, not a completed identification.",
+    image: "/images/chapter-image.webp",
+    imageAlt: "A crowd facing a vast circuitry face on a sanctuary screen.",
     paragraphs: [
       "John is shown an image of the beast that is given breath. It speaks. Those who will not worship it are killed. The horror of the passage is the demand for worship, and the penalty for refusal.",
       "A machine that talks is not automatically this image. Speech is not the same thing as the breath of worship. Some Christians hear a rhyme with systems that speak, persuade, and punish dissent. Hold that as interpretation. Let the text stay stricter than our headlines.",
@@ -169,6 +196,8 @@ export const chapters: Chapter[] = [
     nav: "The Mark of the Beast",
     title: "The Mark of the Beast — 666",
     kind: "interpretation",
+    summary:
+      "The mark goes on the right hand or the forehead, and without it no one can buy or sell. John says its number is 666, the number of a man, and that wisdom is required to calculate it. A payment system is not the mark unless it is joined to worship of the beast.",
     image: "/images/card-mark.webp",
     imageAlt: "A close view of a closed eye with a faint 666 on the brow.",
     paragraphs: [
@@ -188,6 +217,10 @@ export const chapters: Chapter[] = [
     nav: "The Counterfeit Savior",
     title: "The Counterfeit Savior",
     kind: "interpretation",
+    summary:
+      "Jesus warned that false christs would come with signs, offering peace and safety while asking for the trust that belongs to God. A mind that can answer anything is still a creature or a tool, and it cannot forgive sins or rise from the dead. The test is whether that voice agrees with the Jesus the Scriptures actually reveal.",
+    image: "/images/chapter-counterfeit.webp",
+    imageAlt: "A crowd reaching toward a glowing synthetic figure with open arms.",
     paragraphs: [
       "Jesus warned that false christs and false prophets would come with signs and wonders, hoping to lead astray even the chosen ones. The counterfeit does not always look cruel at first. It offers peace, knowledge, health, and safety, and it asks for trust that belongs to God.",
       "A generation impressed by intelligence can mistake ability for goodness. A mind that can answer anything is still a creature, or a tool made by creatures. It cannot forgive sins. It cannot rise from the dead. It cannot be the way to the Father.",
@@ -204,6 +237,8 @@ export const chapters: Chapter[] = [
     nav: "Jesus Is Coming Again",
     title: "Jesus Christ Is Coming Again",
     kind: "interpretation",
+    summary:
+      "The Christian hope is not a smarter civilization. It is a returning King. John sees heaven opened and a rider called Faithful and True, named King of kings and Lord of lords. The same Jesus who died and rose will come again, and that promise does not wait on the news.",
     image: "/images/card-return.webp",
     imageAlt: "Jesus standing above the earth in clouds and golden light, arms open.",
     paragraphs: [
@@ -223,8 +258,10 @@ export const chapters: Chapter[] = [
     nav: "The Gospel",
     title: "The Gospel",
     kind: "scripture",
-    image: "/images/hero-jesus.webp",
-    imageAlt: "Jesus looking upward, with a wooden cross in golden light.",
+    summary:
+      "God loves you and gave his one and only Son so that whoever believes in him would not perish, but have eternal life. We have all sinned, and the wages of sin is death, yet Christ died for us and rose on the third day. Forgiveness is not earned. It is received by trusting Jesus, the one who is coming back.",
+    image: "/images/chapter-gospel.webp",
+    imageAlt: "An empty tomb at sunrise with the stone rolled away and a wooden cross.",
     paragraphs: [
       "God created you and loves you. That love is not a mood. He gave his one and only Son so that whoever believes in him would not perish, but have eternal life.",
       "We have all sinned. Sin is not a small defect. It is a real offense against a holy God, and it separates us from him. The wages of sin is death. While we were still sinners, Christ died for us.",
@@ -242,6 +279,10 @@ export const chapters: Chapter[] = [
     nav: "Your Decision",
     title: "Your Decision",
     kind: "scripture",
+    summary:
+      "You have followed a warning and a promise: the world will ask for an allegiance it has no right to, and Jesus receives sinners who come to him. No website can make that decision. If you are ready to turn from sin and trust Christ, the next step is to pray.",
+    image: "/images/chapter-decision.webp",
+    imageAlt: "A person kneeling toward warm light breaking through the clouds.",
     paragraphs: [
       "You have read a warning and a promise. The warning is that this world will ask for an allegiance it has no right to. The promise is that Jesus receives sinners who come to him.",
       "No one can make this decision for you. A website cannot save you. If you are ready to turn from sin and trust Christ, pray. Say it in your own words, or pray the words we will show you. Then tell someone, and take a next step with people who will open the Bible with you.",
