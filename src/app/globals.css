@@ -795,10 +795,21 @@ html.lock-scroll body {
 }
 
 .presentation-intro {
-  padding: 4.5rem 0 1rem;
+  padding: 4.5rem 0 2.25rem;
+  text-align: center;
 }
 
-.presentation-intro h2,
+.presentation-intro h2 {
+  margin: 0.35rem 0 1.5rem;
+  font-size: clamp(3.4rem, 9vw, 6.6rem);
+}
+
+.presentation-intro p:not(.kicker) {
+  max-width: 42rem;
+  margin: 0 auto 1.15rem;
+  line-height: 1.75;
+}
+
 .chapter h2 {
   margin: 0.2rem 0 0.8rem;
   font-size: clamp(2.4rem, 5vw, 4.4rem);

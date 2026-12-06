@@ -53,14 +53,28 @@ export function Chapters() {
   return (
     <section className="presentation" id="presentation">
       <div className="presentation-intro">
-        <p className="kicker">The presentation</p>
-        <h2>Read it with an open Bible.</h2>
+        <p className="kicker">The Prophecy</p>
+        <h2>
+          What is <span className="lime">666?</span>
+        </h2>
         <p>
-          Scripture on this page is the World English Bible. What machines can
-          do, what researchers are concerned about, and how prophecy may speak
-          to this moment are labeled so they are not mixed together. Interviews
-          and sourced research will be added in the video frames. Nothing is
-          quoted here until it has been checked.
+          Nearly 2,000 years ago, the Bible revealed a prophecy about a beast
+          that would rise to power, receive authority over the nations, and
+          establish a system in which no one could buy or sell without its mark.
+        </p>
+        <p>Its number is 666.</p>
+        <p>
+          Today, humanity is racing to create artificial superintelligence — an
+          intelligence that could surpass our own.
+        </p>
+        <p>
+          Could this technology become part of the beast system described in
+          Revelation?
+        </p>
+        <p>What does this mean for humanity, and what does it mean for you?</p>
+        <p>
+          Explore the prophecy, the rise of artificial intelligence, and the
+          promise of Jesus Christ&apos;s return.
         </p>
       </div>
       <div className="faq">
