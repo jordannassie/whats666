@@ -27,7 +27,7 @@ export function MovieSection() {
           controls={started}
           onPlay={() => setStarted(true)}
         >
-          <source src="/video/whats666-movie.mp4" type="video/mp4" />
+          <source src="/video/whats666-four-scenes.mp4" type="video/mp4" />
         </video>
         {started ? null : (
           <button type="button" className="movie-play angle-btn angle-btn-lg" onClick={play}>
