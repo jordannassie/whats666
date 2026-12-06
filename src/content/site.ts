@@ -289,6 +289,7 @@ export const nav = [
     label: "The Truth",
     href: "#gospel",
     children: [
+      { label: "The Movie", href: "#movie" },
       { label: "Spiritual Deception", href: "#deception" },
       { label: "The Gospel", href: "#gospel" },
       { label: "Your Decision", href: "#decision" },
