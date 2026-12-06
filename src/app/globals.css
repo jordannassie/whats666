@@ -761,6 +761,18 @@ html.lock-scroll body {
   z-index: 1;
 }
 
+.cross-icon {
+  display: inline-flex;
+  margin-right: 0.4rem;
+  vertical-align: -0.15em;
+}
+
+.cross-icon svg {
+  width: 0.95em;
+  height: 0.95em;
+  display: block;
+}
+
 .gospel-head {
   display: flex;
   align-items: center;

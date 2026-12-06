@@ -14,7 +14,17 @@ export function GospelBand() {
           coming back.
         </p>
         <DecideButton className="angle-btn angle-btn-lg">
-          <span aria-hidden="true">✝ </span>
+          <span className="cross-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24">
+              <path
+                d="M12 3v18M8 8h8"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2.4"
+                strokeLinecap="square"
+              />
+            </svg>
+          </span>
           I want to follow Jesus
         </DecideButton>
       </div>
