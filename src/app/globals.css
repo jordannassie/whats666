@@ -749,7 +749,7 @@ html.lock-scroll body {
   display: flex;
   justify-content: center;
   align-items: flex-start;
-  gap: 1rem;
+  gap: 0.75rem;
   width: fit-content;
   max-width: 100%;
   margin: 1.25rem auto 0;
@@ -761,27 +761,17 @@ html.lock-scroll body {
 }
 
 .signs-grid img {
-  height: 300px;
+  height: clamp(72px, 22vw, 260px);
   width: auto;
   display: block;
   object-fit: contain;
 }
 
-.signs-lineup {
-  width: fit-content;
-  max-width: 100%;
-  margin: 1rem auto 0;
-  background: #050505;
-}
-
-.signs-lineup img {
-  display: block;
-  width: min(520px, 100%);
-  height: auto;
-}
-
 .signs-grid figcaption {
+  width: 0;
+  min-width: 100%;
   padding: 0.55rem 0 0;
+  overflow-wrap: break-word;
   color: var(--lime);
   font-family: var(--font-display), sans-serif;
   font-style: italic;
@@ -1513,8 +1503,13 @@ html.lock-scroll body {
 }
 
 @media (max-width: 720px) {
-  .signs-grid img {
-    height: min(300px, 42vw);
+  .signs-grid {
+    gap: 0.45rem;
+  }
+
+  .signs-grid figcaption {
+    font-size: 0.72rem;
+    letter-spacing: 0.04em;
   }
 
   .header-bar {
