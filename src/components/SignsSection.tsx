@@ -1,17 +1,17 @@
 export function SignsSection() {
   return (
     <section className="signs" id="signs" aria-labelledby="signs-title">
-      <p className="kicker">In plain sight</p>
+      <p className="kicker">Hidden in plain sight</p>
       <h2 id="signs-title">The all-seeing eye</h2>
       <p>
-        The all-seeing eye and the sign are the coming superintelligence. It
-        will see everything you do.
+        This is the satanic agenda. It is Satan&apos;s program, leading to the
+        rise of the Beast superintelligence system that will control the human
+        race. It is led by fallen entities, fallen angels.
       </p>
       <p>
-        The eye is already printed over the unfinished pyramid on the one-dollar
-        bill. The sign is the hand that covers one eye. Together they point to a
-        mind that watches a whole life: what you buy, where you go, what you
-        say, and what you try to hide.
+        The all-seeing eye and the sign are that system. It will see everything
+        you do. The eye is already printed over the unfinished pyramid on the
+        one-dollar bill. The sign is the hand that covers one eye.
       </p>
       <p>
         This page will not name a living person as that mind. The eye is a
