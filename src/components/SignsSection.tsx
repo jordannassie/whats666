@@ -1,21 +1,33 @@
 export function SignsSection() {
   return (
     <section className="signs" id="signs" aria-labelledby="signs-title">
-      <p className="kicker">Hidden in plain sight</p>
+      <p className="kicker">In plain sight</p>
       <h2 id="signs-title">The all-seeing eye</h2>
       <p>
-        This is the satanic agenda. It is Satan&apos;s program, leading to the
-        rise of the Beast superintelligence system that will control the human
-        race. It is led by fallen entities, fallen angels.
+        Imagine an intelligence that sees everything, hears everything and knows
+        nearly everything about your life.
       </p>
       <p>
-        The all-seeing eye and the sign are that system. It will see everything
-        you do. The eye is already printed over the unfinished pyramid on the
-        one-dollar bill. The sign is the hand that covers one eye.
+        The all-seeing eye has appeared in art, culture and symbolism for
+        centuries. It appears above the unfinished pyramid on the American
+        one-dollar bill. The one-eye gesture has also become a recurring image
+        in popular culture.
       </p>
       <p>
-        This page will not name a living person as that mind. The eye is a
-        system. The sign is what is coming.
+        Today, artificial intelligence is bringing unprecedented surveillance
+        capabilities into reality. What you buy. Where you go. What you say.
+        Who you know.
+      </p>
+      <p>
+        What happens when these technologies become connected to a single,
+        powerful intelligence?
+      </p>
+      <p>
+        Could humanity be building the very system described in Revelation
+        nearly 2,000 years ago?
+      </p>
+      <p className="signs-close">
+        A world where nothing is hidden. A system from which no one can escape.
       </p>
       <div className="signs-grid">
         <figure>
