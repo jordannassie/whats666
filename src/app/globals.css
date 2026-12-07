@@ -746,12 +746,13 @@ html.lock-scroll body {
 }
 
 .signs-grid {
-  display: grid;
-  grid-template-columns: minmax(160px, 280px) minmax(0, 1fr);
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
   gap: 1rem;
-  align-items: start;
-  margin-top: 1.6rem;
-  text-align: left;
+  width: fit-content;
+  max-width: 100%;
+  margin: 1.25rem auto 0;
 }
 
 .signs-grid figure {
@@ -760,13 +761,14 @@ html.lock-scroll body {
 }
 
 .signs-grid img {
-  width: 100%;
-  height: auto;
+  height: 300px;
+  width: auto;
   display: block;
+  object-fit: contain;
 }
 
 .signs-grid figcaption {
-  padding: 0.55rem 0.2rem 0;
+  padding: 0.55rem 0 0;
   color: var(--lime);
   font-family: var(--font-display), sans-serif;
   font-style: italic;
@@ -1498,8 +1500,8 @@ html.lock-scroll body {
 }
 
 @media (max-width: 720px) {
-  .signs-grid {
-    grid-template-columns: 1fr;
+  .signs-grid img {
+    height: min(300px, 42vw);
   }
 
   .header-bar {
