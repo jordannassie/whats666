@@ -3,6 +3,7 @@ import { FeaturedCards } from "@/components/FeaturedCards";
 import { GospelBand } from "@/components/GospelBand";
 import { Hero } from "@/components/Hero";
 import { MovieSection } from "@/components/MovieSection";
+import { HeavensSection } from "@/components/HeavensSection";
 import { SignsSection } from "@/components/SignsSection";
 
 export default function HomePage() {
@@ -12,6 +13,7 @@ export default function HomePage() {
       <FeaturedCards />
       <MovieSection />
       <SignsSection />
+      <HeavensSection />
       <GospelBand />
       <Chapters />
     </main>
