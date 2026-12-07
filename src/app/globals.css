@@ -721,6 +721,13 @@ html.lock-scroll body {
   scroll-margin-top: calc(var(--header) + 12px);
 }
 
+.signs-mark {
+  display: block;
+  width: 148px;
+  height: auto;
+  margin: 0 auto 0.85rem;
+}
+
 .signs h2 {
   margin: 0.2rem 0 1rem;
   font-weight: 800;

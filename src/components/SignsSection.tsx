@@ -1,6 +1,14 @@
 export function SignsSection() {
   return (
     <section className="signs" id="signs" aria-labelledby="signs-title">
+      <img
+        className="signs-mark"
+        src="/images/sign-eye-mark.webp"
+        alt=""
+        width={474}
+        height={480}
+        aria-hidden="true"
+      />
       <h2 id="signs-title">The all-seeing eye</h2>
       <p>One eye. One intelligence. One world.</p>
       <p>
