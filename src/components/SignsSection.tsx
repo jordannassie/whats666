@@ -2,27 +2,30 @@ export function SignsSection() {
   return (
     <section className="signs" id="signs" aria-labelledby="signs-title">
       <p className="kicker">In plain sight</p>
-      <h2 id="signs-title">The eye and the sign</h2>
+      <h2 id="signs-title">The all-seeing eye</h2>
       <p>
-        The unfinished pyramid and the eye are printed on the United States
-        one-dollar bill. A widely shared set of photographs shows public figures
-        covering one eye with a hand.
+        The all-seeing eye and the sign are the coming superintelligence. It
+        will see everything you do.
       </p>
       <p>
-        People argue about what that pattern means. This page will not name a
-        living person as the deceiver. A photograph is not a verdict. Scripture
-        already names the source of deception. The pictures are here so you can
-        look.
+        The eye is already printed over the unfinished pyramid on the one-dollar
+        bill. The sign is the hand that covers one eye. Together they point to a
+        mind that watches a whole life: what you buy, where you go, what you
+        say, and what you try to hide.
+      </p>
+      <p>
+        This page will not name a living person as that mind. The eye is a
+        system. The sign is what is coming.
       </p>
       <div className="signs-grid">
         <figure>
           <img
             src="/images/sign-dollar.webp"
-            alt="The eye above the unfinished pyramid on the one-dollar bill."
+            alt="The all-seeing eye above the unfinished pyramid on the one-dollar bill."
             width={335}
             height={597}
           />
-          <figcaption>The one-dollar bill</figcaption>
+          <figcaption>The all-seeing eye</figcaption>
         </figure>
         <figure>
           <img
@@ -31,7 +34,7 @@ export function SignsSection() {
             width={908}
             height={815}
           />
-          <figcaption>One eye covered</figcaption>
+          <figcaption>The sign</figcaption>
         </figure>
       </div>
     </section>

@@ -331,7 +331,7 @@ export const nav = [
     href: "#gospel",
     children: [
       { label: "The Movie", href: "#movie" },
-      { label: "The Eye", href: "#signs" },
+      { label: "The All-Seeing Eye", href: "#signs" },
       { label: "Spiritual Deception", href: "#deception" },
       { label: "The Gospel", href: "#gospel" },
       { label: "Your Decision", href: "#decision" },
