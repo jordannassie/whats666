@@ -767,6 +767,19 @@ html.lock-scroll body {
   object-fit: contain;
 }
 
+.signs-lineup {
+  width: fit-content;
+  max-width: 100%;
+  margin: 1rem auto 0;
+  background: #050505;
+}
+
+.signs-lineup img {
+  display: block;
+  width: min(520px, 100%);
+  height: auto;
+}
+
 .signs-grid figcaption {
   padding: 0.55rem 0 0;
   color: var(--lime);

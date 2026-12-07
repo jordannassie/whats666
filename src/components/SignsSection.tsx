@@ -49,6 +49,14 @@ export function SignsSection() {
           <figcaption>The sign</figcaption>
         </figure>
       </div>
+      <figure className="signs-lineup">
+        <img
+          src="/images/sign-species.webp"
+          alt="Four figures labeled Mantis, Grey, Reptilian, and Nordic."
+          width={1024}
+          height={682}
+        />
+      </figure>
     </section>
   );
 }
