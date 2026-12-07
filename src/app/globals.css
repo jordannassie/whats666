@@ -752,90 +752,10 @@ html.lock-scroll body {
   line-height: 1.4;
 }
 
-.signs .scripture,
-.heavens .scripture {
+.signs .scripture {
   max-width: 42rem;
   margin-inline: auto;
   text-align: left;
-}
-
-.heavens {
-  width: min(1120px, calc(100% - 2rem));
-  margin: 0 auto;
-  padding: 2.5rem 0 1rem;
-  text-align: center;
-  scroll-margin-top: calc(var(--header) + 12px);
-}
-
-.heavens h2 {
-  margin: 0.2rem 0 1rem;
-  font-weight: 800;
-  font-style: italic;
-  text-transform: uppercase;
-  letter-spacing: -0.03em;
-  line-height: 0.9;
-  font-size: clamp(2.6rem, 6vw, 4.6rem);
-}
-
-.heavens p {
-  max-width: 42rem;
-  margin: 0 auto 1rem;
-  color: #e8e8e8;
-}
-
-.heavens p.heavens-close {
-  margin-top: 1.4rem;
-  color: #fff;
-  font-weight: 700;
-  font-size: 1.2rem;
-  line-height: 1.4;
-}
-
-.heavens-refs {
-  list-style: none;
-  max-width: 32rem;
-  margin: 0 auto 0.4rem;
-  padding: 0;
-  display: grid;
-  gap: 0.45rem;
-  text-align: left;
-}
-
-.heavens-refs li {
-  color: #e8e8e8;
-}
-
-.heavens-refs span {
-  margin-right: 0.45rem;
-  color: var(--lime);
-  font-family: var(--font-display), sans-serif;
-  font-style: italic;
-  font-weight: 700;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-}
-
-.heavens-shot {
-  width: min(420px, 100%);
-  margin: 1.25rem auto 0;
-  background: #050505;
-}
-
-.heavens-shot img {
-  display: block;
-  width: 100%;
-  height: auto;
-}
-
-.heavens-shot figcaption {
-  padding: 0.55rem 0 0;
-  color: var(--lime);
-  font-family: var(--font-display), sans-serif;
-  font-style: italic;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  font-size: 0.95rem;
 }
 
 .war {
