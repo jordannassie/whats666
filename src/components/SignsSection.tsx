@@ -2,22 +2,39 @@ export function SignsSection() {
   return (
     <section className="signs" id="signs" aria-labelledby="signs-title">
       <h2 id="signs-title">The all-seeing eye</h2>
+      <p>One eye. One intelligence. One world.</p>
       <p>
-        Imagine a superintelligence that can see everything, hear everything
-        and monitor humanity on a global scale.
+        Throughout history, humanity has been fascinated by mysterious symbols,
+        hidden power and accounts of nonhuman intelligence.
       </p>
       <p>
-        For centuries, mysterious symbols and accounts of nonhuman intelligence
-        have captured humanity&apos;s imagination.
+        Today, humanity is pursuing something unprecedented: artificial
+        superintelligence.
       </p>
-      <p>Today, artificial superintelligence is becoming a technological possibility.</p>
       <p>
-        Could these ideas point toward a future of worldwide surveillance,
-        deception and control?
+        But what if the greatest danger is not the intelligence itself, but the
+        power behind it?
+      </p>
+      <p>
+        Revelation describes a worldwide system of authority empowered by
+        Satan, deceiving nations and demanding humanity&apos;s allegiance.
+      </p>
+      <p>Could superintelligence become the instrument of that deception?</p>
+      <p>
+        Could humanity embrace a counterfeit god while rejecting its true
+        Creator?
       </p>
       <p className="signs-close">
-        An intelligence beyond humanity. A world under its control.
+        The battle is not simply technological. It is spiritual.
       </p>
+      <blockquote className="scripture">
+        <p>
+          For our wrestling is not against flesh and blood, but against the
+          principalities, against the powers, against the world&apos;s rulers
+          of the darkness of this age.
+        </p>
+        <cite>Ephesians 6:12</cite>
+      </blockquote>
       <div className="signs-grid">
         <figure>
           <img

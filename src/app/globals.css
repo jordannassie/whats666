@@ -745,6 +745,12 @@ html.lock-scroll body {
   line-height: 1.4;
 }
 
+.signs .scripture {
+  max-width: 42rem;
+  margin-inline: auto;
+  text-align: left;
+}
+
 .signs-grid {
   display: flex;
   justify-content: center;
