@@ -713,6 +713,61 @@ html.lock-scroll body {
   font-size: 0.95rem;
 }
 
+.signs {
+  width: min(1120px, calc(100% - 2rem));
+  margin: 0 auto;
+  padding: 3.5rem 0 1rem;
+  text-align: center;
+  scroll-margin-top: calc(var(--header) + 12px);
+}
+
+.signs h2 {
+  margin: 0.2rem 0 1rem;
+  font-weight: 800;
+  font-style: italic;
+  text-transform: uppercase;
+  letter-spacing: -0.03em;
+  line-height: 0.9;
+  font-size: clamp(2.6rem, 6vw, 4.6rem);
+}
+
+.signs p {
+  max-width: 42rem;
+  margin: 0 auto 1rem;
+  color: #e8e8e8;
+}
+
+.signs-grid {
+  display: grid;
+  grid-template-columns: minmax(160px, 280px) minmax(0, 1fr);
+  gap: 1rem;
+  align-items: start;
+  margin-top: 1.6rem;
+  text-align: left;
+}
+
+.signs-grid figure {
+  margin: 0;
+  background: #050505;
+}
+
+.signs-grid img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.signs-grid figcaption {
+  padding: 0.55rem 0.2rem 0;
+  color: var(--lime);
+  font-family: var(--font-display), sans-serif;
+  font-style: italic;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-size: 0.95rem;
+}
+
 .movie-frame {
   position: relative;
   aspect-ratio: 16 / 9;
@@ -1435,6 +1490,10 @@ html.lock-scroll body {
 }
 
 @media (max-width: 720px) {
+  .signs-grid {
+    grid-template-columns: 1fr;
+  }
+
   .header-bar {
     padding-inline: 0.9rem;
   }
