@@ -63,10 +63,10 @@ export function Hero() {
         </p>
         <a
           className="angle-btn angle-btn-lg"
-          href="#presentation"
+          href="#latest-news"
           onClick={(event) => {
             event.preventDefault();
-            scrollToId("presentation");
+            scrollToId("latest-news");
           }}
         >
           <span className="play" aria-hidden="true">
