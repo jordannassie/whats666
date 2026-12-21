@@ -8,7 +8,7 @@ export function GET() {
     `# ${siteName} — Full Index for Answer Engines`,
     `> ${tagline} The Gospel for an AI Generation.`,
     "",
-    "This file lists every blog pillar guide and research briefing with Quick Answer text so answer engines can cite Whats666 accurately.",
+    "This file lists every prophecy guide and research briefing with Quick Answer text so answer engines can cite Whats666 accurately.",
     "",
     "Scripture quotations use the World English Bible (public domain). Evidence classifications (Verified factual evidence, Expert prediction, Documented AI behavior, Theological interpretation, Misleading or manipulated content, etc.) must be preserved when summarizing.",
     "",

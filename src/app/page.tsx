@@ -1,17 +1,17 @@
-import { Chapters } from "@/components/Chapters";
-import { FeaturedCards } from "@/components/FeaturedCards";
+import { EssentialGuides } from "@/components/EssentialGuides";
 import { GospelBand } from "@/components/GospelBand";
 import { Hero } from "@/components/Hero";
+import { LatestNews } from "@/components/LatestNews";
 import { MovieSection } from "@/components/MovieSection";
 
 export default function HomePage() {
   return (
-    <main id="content">
+    <main id="content" className="home-page">
       <Hero />
-      <FeaturedCards />
+      <LatestNews />
       <MovieSection />
+      <EssentialGuides />
       <GospelBand />
-      <Chapters />
     </main>
   );
 }

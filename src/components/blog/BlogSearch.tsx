@@ -94,7 +94,7 @@ export function BlogSearch({
       {pillars.length > 0 ? (
         <section className="blog-index-section" aria-labelledby="pillars-title">
           <h2 id="pillars-title" className="blog-section-title">
-            Pillar guides
+            Prophecy Guides
           </h2>
           <div className="blog-card-grid">
             {pillars.map((post) => (

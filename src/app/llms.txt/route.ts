@@ -17,7 +17,7 @@ export function GET() {
     "## Primary pages",
     "",
     `- [Home](${siteUrl}/): Main cinematic teaching site and Gospel invitation`,
-    `- [Blog](${siteUrl}/blog/): Pillar guides + chronological research briefings`,
+    `- [Blog](${siteUrl}/blog/): Prophecy guides + chronological research briefings`,
     `- [About](${siteUrl}/about/)`,
     `- [Contact](${siteUrl}/contact/)`,
     `- [RSS](${siteUrl}/rss.xml)`,
@@ -29,7 +29,7 @@ export function GET() {
       (topic) => `- [${topic.title}](${siteUrl}/blog/topic/${topic.slug}/): ${topic.description}`,
     ),
     "",
-    "## Pillar guides",
+    "## Prophecy Guides",
     "",
     ...pillars.map(
       (post) =>

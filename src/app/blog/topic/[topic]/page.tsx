@@ -91,7 +91,7 @@ export default async function BlogTopicPage({ params }: Props) {
       {pillars.length > 0 ? (
         <section className="blog-index-section" aria-labelledby="topic-pillars">
           <h2 id="topic-pillars" className="blog-section-title">
-            Pillar guides
+            Prophecy Guides
           </h2>
           <div className="blog-card-grid">
             {pillars.map((post) => (

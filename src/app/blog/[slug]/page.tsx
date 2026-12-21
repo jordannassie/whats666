@@ -104,7 +104,7 @@ export default async function BlogPostPage({ params }: Props) {
             <Link href="/blog">← Back to Blog</Link>
           </p>
           <p className="blog-label">
-            {post.type === "pillar" ? "Pillar guide" : "Research briefing"}
+            {post.type === "pillar" ? "Prophecy guide" : "Research briefing"}
             {post.researchDate
               ? ` · Researched ${formatBlogDate(post.researchDate)}`
               : ""}
