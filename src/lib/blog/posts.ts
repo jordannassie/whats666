@@ -1,6 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import matter from "gray-matter";
+import { resolveBlogMedia } from "@/lib/blog/media";
 import { isBlogTopicSlug } from "@/lib/blog/topics";
 import type {
   BlogPost,
@@ -134,6 +135,19 @@ function normalizeMeta(data: Record<string, unknown>, slugFromFile: string): Blo
     throw new Error(`Blog post ${slug} is missing quickAnswer`);
   }
 
+  const image =
+    typeof data.image === "string" && data.image.trim()
+      ? data.image.trim()
+      : undefined;
+  const imageAlt =
+    typeof data.imageAlt === "string" && data.imageAlt.trim()
+      ? data.imageAlt.trim()
+      : undefined;
+  const imageCaption =
+    typeof data.imageCaption === "string" && data.imageCaption.trim()
+      ? data.imageCaption.trim()
+      : undefined;
+
   return {
     title: data.title,
     description: data.description,
@@ -155,6 +169,9 @@ function normalizeMeta(data: Record<string, unknown>, slugFromFile: string): Blo
     researchDate:
       typeof data.researchDate === "string" ? data.researchDate : undefined,
     researchIds: asStringArray(data.researchIds),
+    image,
+    imageAlt,
+    imageCaption,
   };
 }
 
@@ -176,12 +193,23 @@ export function getPostBySlug(slug: string): BlogPost | null {
   if (!fs.existsSync(filePath)) return null;
   const raw = fs.readFileSync(filePath, "utf8");
   const parsed = matter(raw);
-  const meta = normalizeMeta(parsed.data as Record<string, unknown>, slug);
+  const data = parsed.data as Record<string, unknown>;
+  const meta = normalizeMeta(data, slug);
   if (meta.draft) return null;
+  const media = resolveBlogMedia({
+    title: meta.title,
+    sources: meta.sources,
+    featuredVideo: data.featuredVideo,
+    videos: data.videos,
+    image: meta.image,
+    imageAlt: meta.imageAlt,
+    imageCaption: meta.imageCaption,
+  });
   return {
     ...meta,
     body: parsed.content.trim(),
     readingMinutes: readingMinutes(parsed.content),
+    ...media,
   };
 }
 

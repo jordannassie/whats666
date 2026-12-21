@@ -56,12 +56,37 @@ sources:
     speaker: "Speaker name"
     org: "Organization"
     date: "2023-05-30"
+# Optional media (all must be verified — never invent URLs)
+featuredVideo: https://www.youtube.com/watch?v=XXXXXXXXXXX
+videos:
+  - url: https://www.youtube.com/watch?v=YYYYYYYYYYY
+    title: "Optional caption override"
+image: https://verified.example/cover.jpg   # optional non-YouTube cover
+imageAlt: "Describe the verified image"
+imageCaption: "Optional caption under the lead image"
 ---
 
 ## Question-based H2
 
 Article body in Markdown. Use WEB Scripture only from verified rows. Link related pillars and `/#gospel` / `/#decision`.
 ```
+
+## Automatic YouTube embeds & thumbnails
+
+You usually **do not** need `featuredVideo` / `videos` / `image` for daily briefings.
+
+1. Any verified `sources[].url` that is a YouTube link (`youtube.com/watch?v=…`, `youtu.be/…`, `youtube.com/shorts/…`, `/embed/`, `/live/`) is parsed into a video ID.
+2. Up to **3 unique** videos are embedded on `/blog/[slug]`:
+   - First = **Featured video** (click-to-play facade → `youtube-nocookie.com` embed)
+   - Remaining = **Watch related videos**
+3. Card/article cover thumbnails default to `https://i.ytimg.com/vi/<ID>/hqdefault.jpg` (always available for valid IDs — do **not** use `maxresdefault.jpg` without a fallback).
+4. Optional frontmatter overrides:
+   - `featuredVideo` — force which video leads (string URL/ID or `{ url, title?, id?, sourceId? }`)
+   - `videos` — ordered list of extra/override videos
+   - `image` / `imageAlt` / `imageCaption` — verified non-YouTube cover image
+5. Posts with **no** verified YouTube URL and **no** `image` render a clean text-only card (no broken `<img>`).
+
+Facades keep Core Web Vitals healthy: the page ships a lightweight thumbnail + play button; the iframe loads only after click.
 
 ## Topic slugs (stable)
 
@@ -81,6 +106,7 @@ Article body in Markdown. Use WEB Scripture only from verified rows. Link relate
 3. Scripture must be World English Bible (WEB) text from verified Scripture rows.
 4. Preserve evidence classifications: Verified factual evidence, Expert prediction, Documented AI behavior, Theological interpretation, Unverified claim, Speculation, Misleading or manipulated content, Personal testimony.
 5. Include counterpoints when the day’s batch has disputed/misleading rows.
+6. Only embed YouTube videos / cover images that are already in verified sources or explicit verified frontmatter — never fabricate media.
 
 ## Regenerating the backfill (maintainers)
 
@@ -94,11 +120,12 @@ This rebuilds all pillar + Dec 6–20 briefing files from `data/master.json`. Pr
 
 1. Confirm frontmatter parses (`npm run build`).
 2. Confirm the article appears on `/blog`, its topic hubs, `/sitemap.xml`, `/rss.xml`, and `/llms-full.txt`.
-3. Commit and deploy (Netlify build: `npm run build`).
+3. If the day includes YouTube source URLs, confirm the article shows a Featured Video facade and the index card shows a thumbnail + Video pill.
+4. Commit and deploy (Netlify build: `npm run build`).
 
 ## Routes generated automatically
 
-- `/blog` — index + client search + topic pills  
+- `/blog` — index + client search + topic pills + news-style cards  
 - `/blog/topic/[topic]` — topic hubs  
-- `/blog/[slug]` — article (Quick Answer, takeaways, Scripture, FAQ, sources, Gospel invite, JSON-LD)  
+- `/blog/[slug]` — article (lead video/image, Quick Answer, takeaways, Scripture, FAQ, sources, Gospel invite, JSON-LD)  
 - `/sitemap.xml`, `/robots.txt`, `/rss.xml`, `/blog/rss.xml`, `/llms.txt`, `/llms-full.txt`

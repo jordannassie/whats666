@@ -69,9 +69,20 @@ export function blogPostingJsonLd(post: BlogPost) {
       };
     }),
     citation: post.sources.map((source) => source.url),
-    image: `${siteUrl}/images/og.jpg`,
+    image: post.coverImage || `${siteUrl}/images/og.jpg`,
     inLanguage: "en",
     isAccessibleForFree: true,
+    ...(post.featuredVideo
+      ? {
+          video: {
+            "@type": "VideoObject",
+            name: post.featuredVideo.title,
+            embedUrl: `https://www.youtube-nocookie.com/embed/${post.featuredVideo.id}`,
+            contentUrl: post.featuredVideo.url,
+            thumbnailUrl: post.coverImage || undefined,
+          },
+        }
+      : {}),
   };
 }
 
