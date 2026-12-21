@@ -8,7 +8,7 @@ import { siteName, siteUrl } from "@/content/site";
 export const metadata: Metadata = {
   title: "Blog — AI, Prophecy, 666, and the Gospel",
   description:
-    "SEO and AEO research blog from Whats666.com: pillar guides on 666, the Antichrist, AI extinction warnings, spiritual-claim fact-checks, and daily verified briefings.",
+    "SEO and AEO research blog from Whats666.com: prophecy guides on 666, the Antichrist, AI extinction warnings, spiritual-claim fact-checks, and daily verified briefings.",
   alternates: {
     canonical: `${siteUrl}/blog`,
     types: {
@@ -18,7 +18,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: `Blog — ${siteName}`,
     description:
-      "Pillar guides and verified research briefings on Bible prophecy, 666, AI, and the Gospel of Jesus Christ.",
+      "Prophecy guides and verified research briefings on Bible prophecy, 666, AI, and the Gospel of Jesus Christ.",
     url: `${siteUrl}/blog`,
     type: "website",
     images: [{ url: "/images/og.jpg", width: 1200, height: 630 }],
@@ -27,7 +27,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: `Blog — ${siteName}`,
     description:
-      "Pillar guides and verified research briefings on Bible prophecy, 666, AI, and the Gospel.",
+      "Prophecy guides and verified research briefings on Bible prophecy, 666, AI, and the Gospel.",
     images: ["/images/og.jpg"],
   },
 };
@@ -60,7 +60,7 @@ export default function BlogIndexPage() {
         <p className="blog-label">Research &amp; Guides</p>
         <h1>Whats666 Blog</h1>
         <p className="blog-lead">
-          Pillar guides and verified research briefings on 666, the mark of the
+          Prophecy guides and verified research briefings on 666, the mark of the
           beast, the Antichrist, AI warnings, Bible prophecy, and the Gospel of
           Jesus Christ.
         </p>

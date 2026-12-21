@@ -695,6 +695,15 @@ html.lock-scroll body {
   scroll-margin-top: calc(var(--header) + 12px);
 }
 
+.home-page .movie {
+  width: min(70rem, calc(100% - 3rem));
+  padding: 3.75rem 0 2.5rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  margin-top: 0.5rem;
+  margin-bottom: 0.5rem;
+}
+
 .movie h2 {
   margin: 0.2rem 0 0.4rem;
   font-weight: 800;
@@ -705,12 +714,48 @@ html.lock-scroll body {
   font-size: clamp(3rem, 7vw, 5.6rem);
 }
 
+.home-page .movie h2 {
+  font-family: var(--font-sans), Inter, system-ui, sans-serif;
+  font-style: normal;
+  font-weight: 650;
+  text-transform: none;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+  font-size: clamp(1.85rem, 4vw, 2.5rem);
+}
+
 .movie-lead {
   margin: 0 0 1.4rem;
   letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--muted);
   font-size: 0.95rem;
+}
+
+.home-page .movie-lead {
+  letter-spacing: 0.02em;
+  text-transform: none;
+  color: #a1a1aa;
+  font-size: 1.02rem;
+}
+
+.home-page .movie .kicker {
+  font-family: var(--font-sans), Inter, system-ui, sans-serif;
+  font-style: normal;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: #a1a1aa;
+  font-size: 0.8rem;
+}
+
+.home-page .movie-frame {
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 0.9rem;
+  overflow: hidden;
+}
+
+.home-page .movie-frame::before {
+  border-radius: 0.75rem;
 }
 
 .signs {
@@ -2474,5 +2519,402 @@ html.lock-scroll body {
 
   .blog-related-thumb {
     width: 100%;
+  }
+}
+
+/* =========================================================
+   Homepage editorial (news + prophecy guides + gospel)
+   Matches the calm blog card language from /blog.
+   ========================================================= */
+
+.home-page {
+  --home-border: rgba(255, 255, 255, 0.1);
+  --home-surface: rgba(255, 255, 255, 0.03);
+  --home-muted: #a1a1aa;
+  --home-text: #e4e4e7;
+  --home-max: 70rem;
+}
+
+.home-page .home-section h2,
+.home-page .home-section h3,
+.home-page .home-label,
+.home-page .home-badge,
+.home-page .home-cta,
+.home-page .home-section-link,
+.home-page .blog-topic-pill {
+  font-family: var(--font-sans), Inter, system-ui, sans-serif;
+  font-style: normal;
+  text-transform: none;
+  letter-spacing: normal;
+  clip-path: none;
+  filter: none;
+  animation: none;
+}
+
+.home-section {
+  padding: 3.75rem 0;
+  scroll-margin-top: calc(var(--header) + 12px);
+}
+
+.home-section-inner {
+  width: min(var(--home-max), calc(100% - 3rem));
+  margin-inline: auto;
+}
+
+.home-section-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem 1.5rem;
+  margin-bottom: 1.35rem;
+}
+
+.home-label {
+  margin: 0 0 0.55rem;
+  color: var(--home-muted);
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase !important;
+}
+
+.home-section-header h2,
+.home-gospel-panel h2 {
+  margin: 0;
+  color: #fff;
+  font-weight: 650;
+  font-size: clamp(1.55rem, 3.2vw, 2.05rem);
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+}
+
+.home-section-lead {
+  max-width: 38rem;
+  margin: 0.7rem 0 0;
+  color: var(--home-muted);
+  font-size: 1.02rem;
+  line-height: 1.6;
+}
+
+.home-section-link {
+  color: #d4f08a;
+  text-decoration: underline;
+  text-decoration-color: rgba(166, 255, 0, 0.35);
+  text-underline-offset: 0.15em;
+  font-size: 0.95rem;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.home-section-link:hover {
+  color: var(--lime);
+}
+
+.home-news .blog-topic-pills {
+  margin: 0 0 1.75rem;
+}
+
+.home-news-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  gap: 1.15rem;
+  align-items: start;
+}
+
+.home-news-recent {
+  display: grid;
+  gap: 1rem;
+  align-content: start;
+}
+
+.home-guides-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1.1rem;
+  align-items: stretch;
+}
+
+.home-card {
+  margin: 0;
+  min-width: 0;
+}
+
+.home-guides-grid .home-card,
+.home-guides-grid .home-card-link {
+  height: 100%;
+}
+
+.home-card-link {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid var(--home-border);
+  border-radius: 0.9rem;
+  background: var(--home-surface);
+  transition: border-color 0.2s ease, background 0.2s ease;
+}
+
+.home-card-link:hover {
+  border-color: rgba(255, 255, 255, 0.22);
+  background: rgba(255, 255, 255, 0.045);
+}
+
+.home-card-media {
+  position: relative;
+  display: block;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background: #0a0a0a;
+  flex: 0 0 auto;
+}
+
+.home-card-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.home-media-pill,
+.home-badge {
+  display: inline-flex;
+  align-items: center;
+  width: fit-content;
+  max-width: max-content;
+  padding: 0.18rem 0.55rem;
+  border: 1px solid var(--home-border);
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.45);
+  color: #d4d4d8;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  line-height: 1.3;
+}
+
+.home-media-pill {
+  position: absolute;
+  left: 0.65rem;
+  bottom: 0.65rem;
+  backdrop-filter: blur(6px);
+}
+
+.home-card-body {
+  display: grid;
+  gap: 0.55rem;
+  align-content: start;
+  padding: 1.15rem 1.2rem 1.25rem;
+  min-width: 0;
+}
+
+.home-card-body h3 {
+  margin: 0;
+  color: #fff;
+  font-size: 1.08rem;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.home-card-lead .home-card-body h3 {
+  font-size: clamp(1.25rem, 2.4vw, 1.7rem);
+  letter-spacing: -0.015em;
+  line-height: 1.3;
+}
+
+.home-card-summary {
+  margin: 0;
+  color: var(--home-muted);
+  font-size: 0.95rem;
+  line-height: 1.55;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.home-card-summary-lead {
+  -webkit-line-clamp: 3;
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+.home-card-meta {
+  margin: 0;
+  color: var(--home-muted);
+  font-size: 0.86rem;
+  line-height: 1.45;
+}
+
+.home-card-topic {
+  text-transform: capitalize;
+}
+
+.home-empty {
+  margin: 0;
+  color: var(--home-muted);
+}
+
+.home-chapter-anchors {
+  position: relative;
+  height: 0;
+  overflow: visible;
+}
+
+.home-anchor {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 1px;
+  height: 1px;
+  scroll-margin-top: calc(var(--header) + 12px);
+}
+
+.home-gospel {
+  padding-bottom: 4.5rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  background:
+    radial-gradient(ellipse 80% 50% at 50% 0%, rgba(166, 255, 0, 0.06), transparent 55%),
+    #000;
+}
+
+.home-gospel .home-section-inner {
+  display: grid;
+  gap: 1.25rem;
+}
+
+.home-gospel-panel {
+  padding: 1.75rem 1.5rem 1.85rem;
+  border: 1px solid var(--home-border);
+  border-radius: 0.9rem;
+  background: var(--home-surface);
+  scroll-margin-top: calc(var(--header) + 12px);
+}
+
+.home-gospel-lead {
+  max-width: 42rem;
+  margin: 0.85rem 0 0;
+  color: var(--home-text);
+  font-size: 1.05rem;
+  line-height: 1.65;
+}
+
+.home-gospel-points {
+  list-style: none;
+  margin: 1.4rem 0 0;
+  padding: 0;
+  display: grid;
+  gap: 0.85rem;
+}
+
+.home-gospel-points li {
+  display: grid;
+  gap: 0.2rem;
+  padding: 0.85rem 0.95rem;
+  border-left: 3px solid rgba(166, 255, 0, 0.45);
+  border-radius: 0 0.5rem 0.5rem 0;
+  background: rgba(255, 255, 255, 0.025);
+}
+
+.home-gospel-points strong {
+  color: #fff;
+  font-weight: 650;
+}
+
+.home-gospel-points span {
+  color: var(--home-muted);
+  font-size: 0.98rem;
+  line-height: 1.55;
+}
+
+.home-scripture {
+  margin: 1.35rem 0 0;
+  padding: 1rem 1.1rem;
+  border-left: 3px solid rgba(166, 255, 0, 0.45);
+  border-radius: 0 0.5rem 0.5rem 0;
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.home-scripture p {
+  margin: 0 0 0.65rem;
+  color: var(--home-text);
+  line-height: 1.7;
+}
+
+.home-scripture cite {
+  display: block;
+  color: var(--home-muted);
+  font-style: normal;
+  font-size: 0.9rem;
+}
+
+.home-scripture a {
+  color: #d4f08a;
+  text-decoration: underline;
+  text-decoration-color: rgba(166, 255, 0, 0.35);
+  text-underline-offset: 0.15em;
+}
+
+.home-scripture a:hover {
+  color: var(--lime);
+}
+
+.home-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 1.35rem;
+  padding: 0.85rem 1.25rem;
+  border: 1px solid rgba(166, 255, 0, 0.45);
+  border-radius: 0.7rem;
+  background: rgba(166, 255, 0, 0.12);
+  color: #eaffb8;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.home-cta:hover {
+  background: rgba(166, 255, 0, 0.2);
+  border-color: rgba(166, 255, 0, 0.7);
+  color: #fff;
+}
+
+@media (max-width: 1080px) {
+  .home-guides-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 900px) {
+  .home-news-layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 720px) {
+  .home-section-inner,
+  .home-page .movie {
+    width: min(100% - 2rem, var(--home-max));
+  }
+
+  .home-section {
+    padding: 2.85rem 0;
+  }
+
+  .home-guides-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .home-section-link {
+    white-space: normal;
+  }
+
+  .home-cta {
+    width: 100%;
+  }
+
+  .home-gospel-panel {
+    padding: 1.35rem 1.1rem 1.45rem;
   }
 }

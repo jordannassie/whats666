@@ -2,6 +2,7 @@ import Link from "next/link";
 import { DecideButton } from "@/components/prayer";
 import { YouTubeFacade } from "@/components/blog/YouTubeFacade";
 import { formatBlogDate } from "@/lib/blog/format";
+import { blogTypeBadge } from "@/lib/blog/labels";
 import { blogTopics, type BlogTopic, type BlogTopicSlug } from "@/lib/blog/topics";
 import type { BlogVideo } from "@/lib/blog/youtube";
 import type {
@@ -186,7 +187,7 @@ export function RelatedPosts({ posts }: { posts: RelatedPostCard[] }) {
               ) : null}
               <span className="blog-related-copy">
                 <span className="blog-badge">
-                  {post.type === "pillar" ? "Pillar" : "Briefing"}
+                  {blogTypeBadge(post.type)}
                   {post.hasVideo ? " · Video" : ""}
                 </span>
                 <strong>{post.title}</strong>
@@ -272,9 +273,7 @@ export function PostCard({
           </span>
         ) : null}
         <span className="blog-card-body">
-          <span className="blog-badge">
-            {post.type === "pillar" ? "Pillar" : "Briefing"}
-          </span>
+          <span className="blog-badge">{blogTypeBadge(post.type)}</span>
           <h2>{post.title}</h2>
           <p className="blog-card-summary">{post.description}</p>
           <p className="blog-post-meta">
