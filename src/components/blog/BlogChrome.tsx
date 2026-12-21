@@ -115,7 +115,8 @@ export function SourcesList({ sources }: { sources: BlogSource[] }) {
               {source.title}
             </a>
             <span className="blog-source-meta">
-              {source.classification} · Credibility {source.credibility}/5
+              {source.id} · {source.classification} · Credibility{" "}
+              {source.credibility}/10
             </span>
             {source.quote ? (
               <blockquote className="blog-source-quote">{source.quote}</blockquote>
@@ -178,7 +179,7 @@ export function RelatedPosts({ posts }: { posts: RelatedPostCard[] }) {
 
 export function TopicPills({
   topics = blogTopics,
-  active,
+  active = "all",
 }: {
   topics?: BlogTopic[];
   active?: BlogTopicSlug | "all";

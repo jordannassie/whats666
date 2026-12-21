@@ -3,6 +3,8 @@ import { Barlow_Condensed, Inter } from "next/font/google";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
 import { PrayerModal, PrayerProvider } from "@/components/prayer";
+import { JsonLd } from "@/components/blog/BlogChrome";
+import { websiteOrganizationJsonLd } from "@/lib/blog/schema";
 import { siteName, siteUrl, tagline } from "@/content/site";
 import "./globals.css";
 
@@ -61,25 +63,18 @@ export const viewport: Viewport = {
   initialScale: 1,
 };
 
-export default function RootLayout({ children }: LayoutProps<"/">) {
-  const jsonLd = {
-    "@context": "https://schema.org",
-    "@type": "WebSite",
-    name: siteName,
-    url: siteUrl,
-    description,
-  };
-
+export default function RootLayout({
+  children,
+}: Readonly<{
+  children: React.ReactNode;
+}>) {
   return (
     <html
       lang="en"
       className={`${display.variable} ${sans.variable} h-full antialiased`}
     >
       <body>
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-        />
+        <JsonLd data={websiteOrganizationJsonLd()} />
         <PrayerProvider>
           <Header />
           {children}
