@@ -697,11 +697,11 @@ html.lock-scroll body {
 
 .home-page .movie {
   width: min(70rem, calc(100% - 3rem));
-  padding: 3.75rem 0 2.5rem;
+  padding: 3rem 0;
   border-top: 1px solid rgba(255, 255, 255, 0.08);
   border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-  margin-top: 0.5rem;
-  margin-bottom: 0.5rem;
+  margin-top: 0;
+  margin-bottom: 0;
 }
 
 .movie h2 {
@@ -2552,7 +2552,7 @@ html.lock-scroll body {
 }
 
 .home-section {
-  padding: 3.75rem 0;
+  padding: 3rem 0;
   scroll-margin-top: calc(var(--header) + 12px);
 }
 
@@ -2612,20 +2612,21 @@ html.lock-scroll body {
 }
 
 .home-news .blog-topic-pills {
-  margin: 0 0 1.75rem;
+  margin: 0 0 1.35rem;
 }
 
 .home-news-layout {
   display: grid;
-  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1fr);
   gap: 1.15rem;
-  align-items: start;
+  align-items: stretch;
 }
 
 .home-news-recent {
   display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 1rem;
-  align-content: start;
+  align-items: stretch;
 }
 
 .home-guides-grid {
@@ -2638,16 +2639,22 @@ html.lock-scroll body {
 .home-card {
   margin: 0;
   min-width: 0;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
 }
 
 .home-guides-grid .home-card,
-.home-guides-grid .home-card-link {
+.home-guides-grid .home-card-link,
+.home-news-recent .home-card,
+.home-news-recent .home-card-link {
   height: 100%;
 }
 
 .home-card-link {
   display: flex;
   flex-direction: column;
+  flex: 1 1 auto;
   overflow: hidden;
   border: 1px solid var(--home-border);
   border-radius: 0.9rem;
@@ -2660,6 +2667,12 @@ html.lock-scroll body {
   background: rgba(255, 255, 255, 0.045);
 }
 
+.home-card-link-lead {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  align-items: stretch;
+}
+
 .home-card-media {
   position: relative;
   display: block;
@@ -2667,6 +2680,12 @@ html.lock-scroll body {
   overflow: hidden;
   background: #0a0a0a;
   flex: 0 0 auto;
+}
+
+.home-card-media-lead {
+  height: 100%;
+  min-height: 0;
+  aspect-ratio: 16 / 9;
 }
 
 .home-card-media img {
@@ -2701,42 +2720,65 @@ html.lock-scroll body {
 }
 
 .home-card-body {
-  display: grid;
+  display: flex;
+  flex-direction: column;
   gap: 0.55rem;
-  align-content: start;
-  padding: 1.15rem 1.2rem 1.25rem;
+  flex: 1 1 auto;
+  padding: 1.05rem 1.1rem 1.15rem;
   min-width: 0;
+}
+
+.home-card-body-lead {
+  justify-content: center;
+  gap: 0.7rem;
+  padding: 1.35rem 1.45rem 1.45rem;
 }
 
 .home-card-body h3 {
   margin: 0;
   color: #fff;
-  font-size: 1.08rem;
+  font-size: 1.05rem;
   font-weight: 600;
   line-height: 1.35;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+  word-break: break-word;
 }
 
 .home-card-lead .home-card-body h3 {
   font-size: clamp(1.25rem, 2.4vw, 1.7rem);
   letter-spacing: -0.015em;
   line-height: 1.3;
+  -webkit-line-clamp: 3;
 }
 
 .home-card-summary {
   margin: 0;
   color: var(--home-muted);
-  font-size: 0.95rem;
-  line-height: 1.55;
+  font-size: 0.92rem;
+  line-height: 1.5;
   display: -webkit-box;
   -webkit-line-clamp: 2;
   -webkit-box-orient: vertical;
   overflow: hidden;
+  overflow-wrap: anywhere;
+  word-break: break-word;
 }
 
 .home-card-summary-lead {
   -webkit-line-clamp: 3;
   font-size: 1rem;
   line-height: 1.6;
+}
+
+.home-card-cta {
+  margin-top: 0.35rem;
+  color: #d4f08a;
+  font-size: 0.95rem;
+  font-weight: 600;
 }
 
 .home-card-meta {
@@ -2771,7 +2813,7 @@ html.lock-scroll body {
 }
 
 .home-gospel {
-  padding-bottom: 4.5rem;
+  padding-bottom: 3.25rem;
   border-top: 1px solid rgba(255, 255, 255, 0.08);
   background:
     radial-gradient(ellipse 80% 50% at 50% 0%, rgba(166, 255, 0, 0.06), transparent 55%),
@@ -2884,11 +2926,25 @@ html.lock-scroll body {
   .home-guides-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
+
+  .home-news-recent {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
 
 @media (max-width: 900px) {
-  .home-news-layout {
-    grid-template-columns: 1fr;
+  .home-card-link-lead {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .home-card-media-lead {
+    aspect-ratio: 16 / 9;
+    height: auto;
+  }
+
+  .home-card-body-lead {
+    justify-content: flex-start;
+    padding: 1.15rem 1.2rem 1.25rem;
   }
 }
 
@@ -2898,11 +2954,17 @@ html.lock-scroll body {
     width: min(100% - 2rem, var(--home-max));
   }
 
-  .home-section {
-    padding: 2.85rem 0;
+  .home-section,
+  .home-page .movie {
+    padding: 2.5rem 0;
   }
 
-  .home-guides-grid {
+  .home-gospel {
+    padding-bottom: 2.75rem;
+  }
+
+  .home-guides-grid,
+  .home-news-recent {
     grid-template-columns: 1fr;
   }
 

@@ -11,18 +11,63 @@ function briefingPosts(limit: number): BlogPost[] {
     .slice(0, limit);
 }
 
-function BriefingCard({
-  post,
-  featured = false,
-}: {
-  post: BlogPost;
-  featured?: boolean;
-}) {
+function BriefingMeta({ post }: { post: BlogPost }) {
   const topicLabel = post.topics[0] ? getTopic(post.topics[0])?.label : undefined;
   return (
-    <article
-      className={featured ? "home-card home-card-lead" : "home-card"}
-    >
+    <span className="home-card-meta">
+      <span className="home-badge">Briefing</span>
+      {topicLabel ? (
+        <>
+          <span aria-hidden="true"> · </span>
+          <span className="home-card-topic">{topicLabel}</span>
+        </>
+      ) : null}
+      <span aria-hidden="true"> · </span>
+      <time dateTime={post.datePublished}>
+        {formatBlogDate(post.datePublished)}
+      </time>
+      <span aria-hidden="true"> · </span>
+      <span>{post.readingMinutes} min read</span>
+    </span>
+  );
+}
+
+function LeadBriefingCard({ post }: { post: BlogPost }) {
+  return (
+    <article className="home-card home-card-lead">
+      <Link href={`/blog/${post.slug}`} className="home-card-link home-card-link-lead">
+        {post.coverImage ? (
+          <span className="home-card-media home-card-media-lead">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src={post.coverImage}
+              alt={post.coverImageAlt || ""}
+              width={960}
+              height={540}
+              loading="eager"
+              decoding="async"
+            />
+            {post.hasVideo ? (
+              <span className="home-media-pill">Video</span>
+            ) : null}
+          </span>
+        ) : null}
+        <span className="home-card-body home-card-body-lead">
+          <BriefingMeta post={post} />
+          <h3>{post.title}</h3>
+          <p className="home-card-summary home-card-summary-lead">
+            {post.description}
+          </p>
+          <span className="home-card-cta">Read &amp; Watch →</span>
+        </span>
+      </Link>
+    </article>
+  );
+}
+
+function BriefingCard({ post }: { post: BlogPost }) {
+  return (
+    <article className="home-card">
       <Link href={`/blog/${post.slug}`} className="home-card-link">
         {post.coverImage ? (
           <span className="home-card-media">
@@ -30,9 +75,9 @@ function BriefingCard({
             <img
               src={post.coverImage}
               alt={post.coverImageAlt || ""}
-              width={featured ? 960 : 640}
-              height={featured ? 540 : 360}
-              loading={featured ? "eager" : "lazy"}
+              width={640}
+              height={360}
+              loading="lazy"
               decoding="async"
             />
             {post.hasVideo ? (
@@ -41,25 +86,9 @@ function BriefingCard({
           </span>
         ) : null}
         <span className="home-card-body">
-          <span className="home-card-meta">
-            <span className="home-badge">Briefing</span>
-            {topicLabel ? (
-              <>
-                <span aria-hidden="true"> · </span>
-                <span className="home-card-topic">{topicLabel}</span>
-              </>
-            ) : null}
-            <span aria-hidden="true"> · </span>
-            <time dateTime={post.datePublished}>
-              {formatBlogDate(post.datePublished)}
-            </time>
-            <span aria-hidden="true"> · </span>
-            <span>{post.readingMinutes} min read</span>
-          </span>
+          <BriefingMeta post={post} />
           <h3>{post.title}</h3>
-          <p className={featured ? "home-card-summary home-card-summary-lead" : "home-card-summary"}>
-            {post.description}
-          </p>
+          <p className="home-card-summary">{post.description}</p>
         </span>
       </Link>
     </article>
@@ -67,7 +96,8 @@ function BriefingCard({
 }
 
 export function LatestNews() {
-  const briefings = briefingPosts(5);
+  // 1 lead + 6 recent briefings for a full-width lead + 2×3 dense grid.
+  const briefings = briefingPosts(7);
   const [lead, ...recent] = briefings;
 
   return (
@@ -91,10 +121,10 @@ export function LatestNews() {
 
         {lead ? (
           <div className="home-news-layout">
-            <BriefingCard post={lead} featured />
+            <LeadBriefingCard post={lead} />
             {recent.length > 0 ? (
               <div className="home-news-recent" aria-label="Recent briefings">
-                {recent.slice(0, 4).map((post) => (
+                {recent.slice(0, 6).map((post) => (
                   <BriefingCard key={post.slug} post={post} />
                 ))}
               </div>
