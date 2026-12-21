@@ -15,3 +15,21 @@ export function formatBlogDate(iso: string): string {
     timeZone: "UTC",
   }).format(date);
 }
+
+/**
+ * Strip the redundant briefing series prefix so UI surfaces show
+ * punchy headlines (date already appears in adjacent meta).
+ *
+ * Examples:
+ * - "AI & Prophecy Research Briefing — 2026-12-20: Headline" → "Headline"
+ * - "Whats666 Foundation Research Briefing — December 6, 2026: Headline" → "Headline"
+ */
+export function displayBriefingTitle(title: string): string {
+  const trimmed = title.trim();
+  const match =
+    /^(?:AI & Prophecy|Whats666 Foundation)\s+Research Briefing\s+[—–-]\s+[^:]+:\s*(.+)$/.exec(
+      trimmed,
+    );
+  const headline = match?.[1]?.trim();
+  return headline || trimmed;
+}
