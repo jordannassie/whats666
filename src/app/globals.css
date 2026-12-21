@@ -1409,6 +1409,10 @@ html.lock-scroll body {
   font-size: 0.85rem;
 }
 
+.footer-note a {
+  color: var(--lime);
+}
+
 .plain {
   padding: 4.5rem 0 5rem;
   scroll-margin-top: calc(var(--header) + 12px);
@@ -1688,5 +1692,427 @@ html.lock-scroll body {
   .rays,
   .rain {
     display: none;
+  }
+}
+
+/* Blog */
+.blog-hero {
+  width: min(1120px, calc(100% - 2rem));
+  margin: 0 auto;
+  padding: 3.5rem 0 1.5rem;
+  scroll-margin-top: calc(var(--header) + 12px);
+}
+
+.blog-hero h1 {
+  margin: 0.35rem 0 0.8rem;
+  font-family: var(--font-display), "Barlow Condensed", Impact, sans-serif;
+  font-weight: 800;
+  font-style: italic;
+  text-transform: uppercase;
+  letter-spacing: -0.03em;
+  line-height: 0.9;
+  font-size: clamp(2.8rem, 7vw, 5.2rem);
+}
+
+.blog-hero .blog-lead {
+  max-width: 42rem;
+  margin: 0 0 1.2rem;
+  color: #e8e8e8;
+  font-size: 1.12rem;
+}
+
+.blog-section-title {
+  margin: 0 0 0.85rem;
+  font-family: var(--font-display), "Barlow Condensed", Impact, sans-serif;
+  font-weight: 800;
+  font-style: italic;
+  text-transform: uppercase;
+  letter-spacing: -0.02em;
+  line-height: 0.95;
+  font-size: clamp(1.6rem, 3vw, 2.4rem);
+}
+
+.blog-quick-answer {
+  margin: 1.4rem 0;
+  padding: 1.1rem 1.2rem;
+  border: 1px solid rgba(166, 255, 0, 0.45);
+  background:
+    radial-gradient(circle at 12% 0%, rgba(166, 255, 0, 0.12), transparent 55%),
+    #050505;
+}
+
+.blog-quick-answer .kicker {
+  margin-bottom: 0.45rem;
+}
+
+.blog-quick-answer > p:last-child {
+  margin: 0;
+  color: #f2f2f2;
+  font-size: 1.08rem;
+}
+
+.blog-takeaways {
+  margin: 1.8rem 0;
+  padding: 1.1rem 1.2rem;
+  border-left: 3px solid var(--lime);
+  background: rgba(166, 255, 0, 0.05);
+}
+
+.blog-takeaways ul {
+  margin: 0;
+  padding: 0 0 0 1.15rem;
+  display: grid;
+  gap: 0.55rem;
+  color: #e8e8e8;
+}
+
+.blog-scripture-list {
+  display: grid;
+  gap: 1rem;
+  margin: 1.6rem 0;
+}
+
+.blog-scripture a {
+  color: var(--lime);
+}
+
+.blog-blockquote {
+  margin: 1.4rem 0;
+  padding: 1rem 1.1rem;
+  border-left: 3px solid var(--lime);
+  background: rgba(166, 255, 0, 0.05);
+}
+
+.blog-blockquote p {
+  margin: 0 0 0.65rem;
+  color: #e8e8e8;
+}
+
+.blog-blockquote p:last-child {
+  margin-bottom: 0;
+}
+
+.blog-list {
+  margin: 1rem 0 1.4rem;
+  padding-left: 1.2rem;
+  color: #e8e8e8;
+  display: grid;
+  gap: 0.4rem;
+}
+
+.blog-comparison {
+  margin: 2rem 0;
+}
+
+.blog-comparison-scroll {
+  overflow-x: auto;
+  border: 1px solid rgba(166, 255, 0, 0.35);
+  background: #050505;
+}
+
+.blog-comparison table {
+  width: 100%;
+  min-width: 560px;
+  border-collapse: collapse;
+}
+
+.blog-comparison th,
+.blog-comparison td {
+  padding: 0.85rem 0.95rem;
+  text-align: left;
+  vertical-align: top;
+  border-bottom: 1px solid rgba(166, 255, 0, 0.18);
+}
+
+.blog-comparison th {
+  font-family: var(--font-display), "Barlow Condensed", Impact, sans-serif;
+  font-style: italic;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--lime);
+  background: rgba(166, 255, 0, 0.06);
+}
+
+.blog-comparison td {
+  color: #e8e8e8;
+  font-size: 0.98rem;
+}
+
+.blog-comparison tr:last-child td {
+  border-bottom: 0;
+}
+
+.blog-faq {
+  margin: 2.2rem 0;
+}
+
+.blog-faq-item {
+  border-top: 1px solid rgba(166, 255, 0, 0.28);
+  padding: 0;
+}
+
+.blog-faq-item:last-child {
+  border-bottom: 1px solid rgba(166, 255, 0, 0.28);
+}
+
+.blog-faq-item summary {
+  cursor: pointer;
+  list-style: none;
+  padding: 1rem 0.15rem;
+  font-family: var(--font-display), "Barlow Condensed", Impact, sans-serif;
+  font-style: italic;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: -0.01em;
+  font-size: clamp(1.15rem, 2vw, 1.55rem);
+  line-height: 1.05;
+}
+
+.blog-faq-item summary::-webkit-details-marker {
+  display: none;
+}
+
+.blog-faq-item summary::after {
+  content: "+";
+  float: right;
+  color: var(--lime);
+  font-size: 1.4rem;
+  line-height: 1;
+}
+
+.blog-faq-item[open] summary::after {
+  content: "–";
+}
+
+.blog-faq-item summary:hover {
+  color: var(--lime);
+}
+
+.blog-faq-item p {
+  margin: 0 0 1.15rem;
+  color: #e8e8e8;
+}
+
+.blog-sources {
+  margin: 2.2rem 0 1rem;
+}
+
+.blog-sources ol {
+  margin: 0;
+  padding: 0 0 0 1.25rem;
+  display: grid;
+  gap: 1rem;
+}
+
+.blog-sources a {
+  color: var(--lime);
+  font-weight: 600;
+}
+
+.blog-source-meta {
+  display: block;
+  margin-top: 0.25rem;
+  color: var(--muted);
+  font-size: 0.86rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.blog-source-quote {
+  margin: 0.55rem 0 0;
+  padding: 0.7rem 0.85rem;
+  border-left: 2px solid rgba(166, 255, 0, 0.55);
+  background: rgba(166, 255, 0, 0.04);
+  color: #e8e8e8;
+  font-size: 0.98rem;
+}
+
+.blog-gospel-invite {
+  margin: 2.4rem 0;
+  padding: 1.4rem 1.25rem 1.5rem;
+  border: 1px solid rgba(166, 255, 0, 0.4);
+  background:
+    radial-gradient(circle at 80% 10%, rgba(166, 255, 0, 0.12), transparent 50%),
+    #050505;
+}
+
+.blog-gospel-invite p {
+  max-width: 40rem;
+  color: #e8e8e8;
+}
+
+.blog-gospel-invite a {
+  color: var(--lime);
+}
+
+.blog-gospel-invite .angle-btn {
+  margin-top: 0.35rem;
+}
+
+.blog-related {
+  margin: 2.4rem 0 1rem;
+}
+
+.blog-related-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.85rem;
+}
+
+.blog-topic-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+  margin: 0.4rem 0 1.5rem;
+}
+
+.blog-topic-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.42rem 0.75rem;
+  border: 1px solid rgba(166, 255, 0, 0.4);
+  background: #050505;
+  color: var(--white);
+  font-family: var(--font-display), "Barlow Condensed", Impact, sans-serif;
+  font-style: italic;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  font-size: 0.92rem;
+  clip-path: polygon(8px 0, 100% 0, calc(100% - 8px) 100%, 0 100%);
+}
+
+.blog-topic-pill:hover,
+.blog-topic-pill.is-active {
+  background: var(--lime);
+  color: var(--black);
+  border-color: var(--lime);
+}
+
+.blog-post-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.blog-post-card-wrap {
+  margin: 0;
+}
+
+.blog-post-card {
+  display: grid;
+  gap: 0.45rem;
+  height: 100%;
+  padding: 1.15rem 1.15rem 1.25rem;
+  border: 1px solid rgba(166, 255, 0, 0.28);
+  background: #050505;
+  transition: border-color 0.25s ease, background 0.25s ease;
+}
+
+.blog-post-card:hover {
+  border-color: var(--lime);
+  background: rgba(166, 255, 0, 0.04);
+}
+
+.blog-post-card h2,
+.blog-post-card strong {
+  margin: 0;
+  font-family: var(--font-display), "Barlow Condensed", Impact, sans-serif;
+  font-style: italic;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: -0.01em;
+  line-height: 0.98;
+  font-size: clamp(1.25rem, 2vw, 1.7rem);
+}
+
+.blog-post-card p,
+.blog-post-card > span:last-child {
+  margin: 0;
+  color: #d6d6d6;
+  font-size: 0.98rem;
+}
+
+.blog-post-meta {
+  color: var(--muted) !important;
+  font-size: 0.86rem !important;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.blog-search {
+  width: min(520px, 100%);
+  margin: 0 0 1.4rem;
+  background: #000;
+  color: var(--white);
+  border: 1px solid rgba(166, 255, 0, 0.45);
+  padding: 0.75rem 0.9rem;
+}
+
+.blog-search::placeholder {
+  color: #8d8d8d;
+}
+
+.blog-body {
+  width: min(760px, 100%);
+}
+
+.blog-body h2 {
+  margin: 2rem 0 0.7rem;
+  font-family: var(--font-display), "Barlow Condensed", Impact, sans-serif;
+  font-weight: 800;
+  font-style: italic;
+  text-transform: uppercase;
+  letter-spacing: -0.02em;
+  line-height: 0.95;
+  font-size: clamp(1.7rem, 3.2vw, 2.5rem);
+}
+
+.blog-body h3 {
+  margin: 1.5rem 0 0.55rem;
+  font-family: var(--font-display), "Barlow Condensed", Impact, sans-serif;
+  font-weight: 800;
+  font-style: italic;
+  text-transform: uppercase;
+  letter-spacing: -0.01em;
+  font-size: clamp(1.25rem, 2.4vw, 1.7rem);
+}
+
+.blog-body a {
+  color: var(--lime);
+}
+
+.blog-body p {
+  color: #e8e8e8;
+}
+
+@media (max-width: 720px) {
+  .blog-hero {
+    padding-top: 2.6rem;
+  }
+
+  .blog-post-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .blog-topic-pills {
+    gap: 0.4rem;
+  }
+
+  .blog-topic-pill {
+    font-size: 0.82rem;
+    padding: 0.38rem 0.65rem;
+  }
+
+  .blog-comparison th,
+  .blog-comparison td {
+    padding: 0.7rem 0.75rem;
+  }
+
+  .blog-gospel-invite .angle-btn {
+    width: 100%;
   }
 }
