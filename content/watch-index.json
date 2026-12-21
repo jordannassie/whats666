@@ -1,0 +1,48 @@
+{
+  "updatedAt": "2026-12-20",
+  "score": 66,
+  "previousScore": 64,
+  "label": "High Alert",
+  "summary": "Anthropic published new Claude safeguards against feeding an uncontrolled intelligence explosion, while NPR reported sworn claims that labs quietly rewrote safety commitments near launch. The same day logged UK proposals for live facial recognition on trains and buses and China’s first commercial invasive BCI approval—raising the control-tech and expert-warning pillars without any date-setting claims.",
+  "briefingSlug": "research-briefing-2026-12-20",
+  "signals": [
+    {
+      "id": "ai-frontier-progress",
+      "name": "AI Frontier Progress",
+      "score": 64,
+      "note": "Anthropic expanded Claude research safeguards (W666-0762); China approved first commercial invasive BCI (W666-0767)."
+    },
+    {
+      "id": "expert-warnings",
+      "name": "Expert Warnings",
+      "score": 76,
+      "note": "DeepMind’s Neel Nanda resigned urging a slowdown (W666-0763); MIRI’s Nate Soares restated extinction concerns (W666-0764)."
+    },
+    {
+      "id": "digital-control-tech",
+      "name": "Digital Control Tech",
+      "score": 70,
+      "note": "UK live facial recognition proposed for trains/buses (W666-0766); China BCI moves into hospitals (W666-0767)."
+    },
+    {
+      "id": "viral-spiritual-claims",
+      "name": "Viral Spiritual Claims",
+      "score": 54,
+      "note": "Nora AI spiritual clips circulate (W666-0769/0770); Hinton & Lennox remarks stay in the cycle (W666-0765/0774)."
+    }
+  ],
+  "history": [
+    { "date": "2026-12-14", "score": 61 },
+    { "date": "2026-12-15", "score": 67 },
+    { "date": "2026-12-16", "score": 59 },
+    { "date": "2026-12-17", "score": 63 },
+    { "date": "2026-12-18", "score": 65 },
+    { "date": "2026-12-19", "score": 64 },
+    { "date": "2026-12-20", "score": 66 }
+  ],
+  "verse": {
+    "reference": "2 Timothy 1:7 (WEB)",
+    "text": "For God didn’t give us a spirit of fear, but of power, love, and self-control.",
+    "sourceUrl": "https://ebible.org/eng-web/2TI01.htm"
+  }
+}

@@ -3102,6 +3102,326 @@ html.lock-scroll body {
   line-height: 1.55;
 }
 
+/* ---- AI Superintelligence Watch Index ---- */
+
+.home-watch-index .home-section-lead {
+  max-width: 42rem;
+}
+
+.watch-index-card {
+  display: grid;
+  grid-template-columns: minmax(16rem, 0.88fr) minmax(0, 1.22fr);
+  gap: 0;
+  border: 1px solid var(--home-border);
+  border-radius: 0.9rem;
+  background: var(--home-surface);
+  overflow: hidden;
+  min-height: 0;
+  align-items: stretch;
+}
+
+.watch-index-gauge {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.15rem;
+  padding: 1.15rem 1.1rem 1.15rem;
+  border-right: 1px solid var(--home-border);
+  background:
+    radial-gradient(ellipse 85% 50% at 50% 42%, rgba(255, 255, 255, 0.045), transparent 68%),
+    rgba(0, 0, 0, 0.22);
+}
+
+.watch-index-gauge-svg {
+  width: min(100%, 21rem);
+  height: auto;
+  display: block;
+  margin-bottom: -0.15rem;
+}
+
+.watch-index-gauge-meta {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.4rem;
+  text-align: center;
+}
+
+.watch-index-score-line {
+  margin: 0;
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 0.2rem;
+  line-height: 1;
+}
+
+.watch-index-score-num {
+  font-family: var(--font-sans), Inter, system-ui, sans-serif;
+  font-size: clamp(2.4rem, 4.5vw, 3rem);
+  font-weight: 700;
+  letter-spacing: -0.045em;
+  color: #fff;
+  font-variant-numeric: tabular-nums;
+}
+
+.watch-index-score-den {
+  font-family: var(--font-sans), Inter, system-ui, sans-serif;
+  font-size: 0.9rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  color: rgba(255, 255, 255, 0.45);
+}
+
+.watch-index-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.28rem 0.7rem;
+  border: 1px solid;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 650;
+  letter-spacing: 0.02em;
+}
+
+.watch-index-delta {
+  margin: 0;
+  color: var(--home-muted);
+  font-size: 0.88rem;
+  line-height: 1.35;
+}
+
+.watch-index-spark {
+  width: 7.5rem;
+  height: 1.75rem;
+  opacity: 0.9;
+}
+
+.watch-index-watermark {
+  margin: 0.15rem 0 0;
+  color: rgba(161, 161, 170, 0.85);
+  font-size: 0.72rem;
+  letter-spacing: 0.03em;
+}
+
+.watch-index-detail {
+  display: flex;
+  flex-direction: column;
+  gap: 1.15rem;
+  padding: 1.35rem 1.4rem 1.25rem;
+  min-width: 0;
+}
+
+.watch-index-why h3 {
+  margin: 0 0 0.45rem;
+  color: #fff;
+  font-size: 1.02rem;
+  font-weight: 650;
+  letter-spacing: -0.01em;
+}
+
+.watch-index-why p {
+  margin: 0;
+  color: var(--home-text);
+  font-size: 0.95rem;
+  line-height: 1.6;
+}
+
+.watch-index-signals {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.watch-index-signal-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 0.35rem;
+}
+
+.watch-index-signal-name {
+  color: var(--home-text);
+  font-size: 0.86rem;
+  font-weight: 600;
+}
+
+.watch-index-signal-score {
+  color: #fff;
+  font-size: 0.86rem;
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+}
+
+.watch-index-signal-track {
+  height: 0.45rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  overflow: hidden;
+}
+
+.watch-index-signal-fill {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  transition: width 0.35s ease;
+}
+
+.watch-index-signal-note {
+  margin: 0.35rem 0 0;
+  color: var(--home-muted);
+  font-size: 0.78rem;
+  line-height: 1.45;
+}
+
+.watch-index-footer {
+  margin-top: 0.35rem;
+  padding-top: 0.85rem;
+  border-top: 1px solid var(--home-border);
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+@media (min-width: 901px) {
+  .watch-index-footer {
+    margin-top: auto;
+  }
+}
+
+.watch-index-verse {
+  margin: 0;
+  padding: 0.75rem 0.9rem;
+  border-left: 3px solid rgba(166, 255, 0, 0.4);
+  border-radius: 0 0.45rem 0.45rem 0;
+  background: rgba(255, 255, 255, 0.025);
+}
+
+.watch-index-verse p {
+  margin: 0 0 0.4rem;
+  color: var(--home-text);
+  font-size: 0.9rem;
+  line-height: 1.55;
+}
+
+.watch-index-verse cite {
+  display: block;
+  color: var(--home-muted);
+  font-style: normal;
+  font-size: 0.8rem;
+}
+
+.watch-index-verse a {
+  color: #d4f08a;
+  text-decoration: underline;
+  text-decoration-color: rgba(166, 255, 0, 0.35);
+  text-underline-offset: 0.15em;
+}
+
+.watch-index-verse a:hover {
+  color: var(--lime);
+}
+
+.watch-index-footer-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.65rem 1rem;
+}
+
+.watch-index-how {
+  flex: 0 1 auto;
+  max-width: 36rem;
+  color: var(--home-muted);
+  font-size: 0.8rem;
+  line-height: 1.5;
+}
+
+.watch-index-how summary {
+  cursor: pointer;
+  color: #d4f08a;
+  font-weight: 500;
+  list-style: none;
+}
+
+.watch-index-how summary::-webkit-details-marker {
+  display: none;
+}
+
+.watch-index-how summary::before {
+  content: "▸ ";
+  opacity: 0.7;
+}
+
+.watch-index-how[open] summary::before {
+  content: "▾ ";
+}
+
+.watch-index-how p {
+  margin: 0.55rem 0 0;
+  max-width: 36rem;
+}
+
+.watch-index-copy {
+  flex: 0 0 auto;
+  padding: 0.45rem 0.85rem;
+  border: 1px solid var(--home-border);
+  border-radius: 0.55rem;
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--home-text);
+  font-size: 0.82rem;
+  font-weight: 550;
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.watch-index-copy:hover {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.2);
+  color: #fff;
+}
+
+@media (max-width: 900px) {
+  .watch-index-card {
+    grid-template-columns: 1fr;
+  }
+
+  .watch-index-gauge {
+    border-right: none;
+    border-bottom: 1px solid var(--home-border);
+    padding: 1.25rem 1.1rem 1.1rem;
+  }
+
+  .watch-index-detail {
+    padding: 1.2rem 1.15rem 1.2rem;
+  }
+}
+
+@media (max-width: 720px) {
+  .watch-index-gauge-svg {
+    width: min(100%, 18.5rem);
+  }
+
+  .watch-index-footer-actions {
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: flex-start;
+    gap: 0.65rem;
+  }
+
+  .watch-index-copy {
+    width: 100%;
+    text-align: center;
+  }
+
+}
+
 .home-scripture {
   margin: 1.35rem 0 0;
   padding: 1rem 1.1rem;
