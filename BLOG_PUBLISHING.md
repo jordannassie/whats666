@@ -116,12 +116,94 @@ node scripts/generate-blog-content.mjs
 
 This rebuilds all pillar + Dec 6–20 briefing files from `data/master.json`. Prefer editing a single new daily file by hand for ongoing mornings.
 
+## AI Superintelligence Watch Index (`content/watch-index.json`)
+
+The homepage gauge reads **one JSON file** at build time. The daily 7 AM routine should update this file whenever a new briefing is published.
+
+### File
+
+```text
+content/watch-index.json
+```
+
+### Schema
+
+```json
+{
+  "updatedAt": "2026-12-20",
+  "score": 66,
+  "previousScore": 64,
+  "label": "High Alert",
+  "summary": "1–2 sentences: why it moved today (only verified briefing facts).",
+  "briefingSlug": "research-briefing-2026-12-20",
+  "signals": [
+    {
+      "id": "ai-frontier-progress",
+      "name": "AI Frontier Progress",
+      "score": 64,
+      "note": "One-line note grounded in a verified W666 item."
+    },
+    {
+      "id": "expert-warnings",
+      "name": "Expert Warnings",
+      "score": 76,
+      "note": "…"
+    },
+    {
+      "id": "digital-control-tech",
+      "name": "Digital Control Tech",
+      "score": 70,
+      "note": "…"
+    },
+    {
+      "id": "viral-spiritual-claims",
+      "name": "Viral Spiritual Claims",
+      "score": 54,
+      "note": "…"
+    }
+  ],
+  "history": [
+    { "date": "2026-12-14", "score": 61 },
+    { "date": "2026-12-20", "score": 66 }
+  ],
+  "verse": {
+    "reference": "2 Timothy 1:7 (WEB)",
+    "text": "For God didn’t give us a spirit of fear, but of power, love, and self-control.",
+    "sourceUrl": "https://ebible.org/eng-web/2TI01.htm"
+  }
+}
+```
+
+### Scoring rubric (transparent)
+
+1. Set each of the **4 signal scores** to an integer **0–100**, using only verified / expert items from that morning’s briefing in `content/blog/` (never invent events or quotes).
+2. Compute **`score`** as the **simple average** of the four signal scores, rounded to the nearest integer:  
+   `score = round((s1 + s2 + s3 + s4) / 4)`.
+3. Set **`previousScore`** to yesterday’s published `score` (so the UI can show e.g. `+2 vs yesterday`).
+4. Set **`label`** from the band table (must match `score`):
+
+| Score | Label |
+|------:|-------|
+| 0–24 | `Calm` |
+| 25–44 | `Watchful` |
+| 45–64 | `Elevated` |
+| 65–84 | `High Alert` |
+| 85–100 | `Critical` |
+
+5. Write **`summary`** (1–2 sentences) citing only real developments from the newest briefing. Set **`briefingSlug`** to that post’s slug.
+6. Append today’s `{ date, score }` to **`history`**, then keep only the **latest 7 days** (drop older rows).
+7. **`verse`**: World English Bible (**WEB**) only—exact wording, with reference + optional `sourceUrl` (e.g. eBible). Prefer peace / watchfulness passages (not fear-mongering).
+8. **`updatedAt`**: match the newest published briefing date in `content/blog/` (`YYYY-MM-DD`).
+
+Tone: watchfulness without panic—never date-setting, never invented claims.
+
 ## After adding a post
 
 1. Confirm frontmatter parses (`npm run build`).
 2. Confirm the article appears on `/blog`, its topic hubs, `/sitemap.xml`, `/rss.xml`, and `/llms-full.txt`.
 3. If the day includes YouTube source URLs, confirm the article shows a Featured Video facade and the index card shows a thumbnail + Video pill.
-4. Commit and deploy (Netlify build: `npm run build`).
+4. Update `content/watch-index.json` for the same research date (score, signals, summary, history, WEB verse).
+5. Commit and deploy (Netlify build: `npm run build`).
 
 ## Routes generated automatically
 
