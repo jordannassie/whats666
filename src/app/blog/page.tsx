@@ -43,6 +43,9 @@ export default function BlogIndexPage() {
     readingMinutes: post.readingMinutes,
     keywords: post.keywords,
     quickAnswer: post.quickAnswer,
+    coverImage: post.coverImage,
+    coverImageAlt: post.coverImageAlt,
+    hasVideo: post.hasVideo,
   }));
 
   return (
@@ -54,13 +57,12 @@ export default function BlogIndexPage() {
         ])}
       />
       <header className="blog-hero">
-        <p className="kicker">Whats666.com research</p>
-        <h1>The Gospel for an AI Generation — Blog</h1>
-        <p>
-          Evergreen pillar guides and daily verified research briefings on 666,
-          the mark of the beast, the Antichrist, AI superintelligence warnings,
-          spiritual-claim fact-checks, Bible prophecy, and Jesus Christ. Every
-          quotation and URL comes from our verified research database.
+        <p className="blog-label">Research &amp; Guides</p>
+        <h1>Whats666 Blog</h1>
+        <p className="blog-lead">
+          Pillar guides and verified research briefings on 666, the mark of the
+          beast, the Antichrist, AI warnings, Bible prophecy, and the Gospel of
+          Jesus Christ.
         </p>
       </header>
       <BlogSearch posts={posts} />

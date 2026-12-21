@@ -15,6 +15,9 @@ type SearchPost = Pick<
   | "readingMinutes"
   | "keywords"
   | "quickAnswer"
+  | "coverImage"
+  | "coverImageAlt"
+  | "hasVideo"
 >;
 
 export function BlogSearch({
@@ -50,18 +53,36 @@ export function BlogSearch({
   return (
     <div className="blog-search-shell">
       <div className="blog-toolbar">
-        <label className="blog-search-label" htmlFor="blog-search">
-          Search the blog
-        </label>
-        <input
-          id="blog-search"
-          className="blog-search-input"
-          type="search"
-          value={query}
-          onChange={(event) => setQuery(event.target.value)}
-          placeholder="Search 666, Antichrist, AI warnings, Gospel…"
-          autoComplete="off"
-        />
+        <div className="blog-search-field">
+          <label className="sr-only" htmlFor="blog-search">
+            Search the blog
+          </label>
+          <svg
+            className="blog-search-icon"
+            width="18"
+            height="18"
+            viewBox="0 0 24 24"
+            fill="none"
+            aria-hidden="true"
+          >
+            <circle cx="11" cy="11" r="7" stroke="currentColor" strokeWidth="1.75" />
+            <path
+              d="M20 20l-3.5-3.5"
+              stroke="currentColor"
+              strokeWidth="1.75"
+              strokeLinecap="round"
+            />
+          </svg>
+          <input
+            id="blog-search"
+            className="blog-search-input"
+            type="search"
+            value={query}
+            onChange={(event) => setQuery(event.target.value)}
+            placeholder="Search 666, Antichrist, AI warnings, Gospel…"
+            autoComplete="off"
+          />
+        </div>
         <TopicPills active="all" />
       </div>
 
@@ -85,10 +106,10 @@ export function BlogSearch({
 
       <section className="blog-index-section" aria-labelledby="briefings-title">
         <h2 id="briefings-title" className="blog-section-title">
-          Research briefings
+          Daily briefings
         </h2>
         {briefings.length > 0 ? (
-          <div className="blog-card-grid">
+          <div className="blog-card-list">
             {briefings.map((post) => (
               <PostCard key={post.slug} post={post} />
             ))}

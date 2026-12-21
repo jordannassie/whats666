@@ -1,6 +1,9 @@
 import Link from "next/link";
 import { DecideButton } from "@/components/prayer";
+import { YouTubeFacade } from "@/components/blog/YouTubeFacade";
+import { formatBlogDate } from "@/lib/blog/format";
 import { blogTopics, type BlogTopic, type BlogTopicSlug } from "@/lib/blog/topics";
+import type { BlogVideo } from "@/lib/blog/youtube";
 import type {
   BlogComparison,
   BlogFaq,
@@ -12,8 +15,8 @@ import type {
 
 export function QuickAnswer({ text }: { text: string }) {
   return (
-    <aside className="blog-quick-answer" aria-label="Quick answer">
-      <p className="kicker">Quick answer</p>
+    <aside className="blog-callout" aria-label="Quick answer">
+      <p className="blog-label">Quick answer</p>
       <p>{text}</p>
     </aside>
   );
@@ -22,7 +25,7 @@ export function QuickAnswer({ text }: { text: string }) {
 export function KeyTakeaways({ items }: { items: string[] }) {
   if (items.length === 0) return null;
   return (
-    <section className="blog-takeaways" aria-labelledby="blog-takeaways-title">
+    <section className="blog-callout blog-takeaways" aria-labelledby="blog-takeaways-title">
       <h2 id="blog-takeaways-title" className="blog-section-title">
         Key takeaways
       </h2>
@@ -40,7 +43,7 @@ export function ScriptureBlocks({ items }: { items: BlogScripture[] }) {
   return (
     <section className="blog-scripture-list" aria-label="Scripture">
       {items.map((item) => (
-        <blockquote key={item.reference} className="scripture blog-scripture">
+        <blockquote key={item.reference} className="blog-scripture">
           <p>{item.text}</p>
           <cite>
             <a href={item.sourceUrl} target="_blank" rel="noopener noreferrer">
@@ -106,7 +109,7 @@ export function SourcesList({ sources }: { sources: BlogSource[] }) {
   return (
     <section className="blog-sources" aria-labelledby="blog-sources-title">
       <h2 id="blog-sources-title" className="blog-section-title">
-        Sources
+        Verified sources
       </h2>
       <ol>
         {sources.map((source) => (
@@ -131,7 +134,7 @@ export function SourcesList({ sources }: { sources: BlogSource[] }) {
 export function GospelInvite() {
   return (
     <aside className="blog-gospel-invite" aria-labelledby="blog-gospel-invite-title">
-      <p className="kicker">The hope</p>
+      <p className="blog-label">The hope</p>
       <h2 id="blog-gospel-invite-title" className="blog-section-title">
         Jesus still saves
       </h2>
@@ -141,7 +144,7 @@ export function GospelInvite() {
         <Link href="/#decision">your decision</Link> before the world demands
         another lord.
       </p>
-      <DecideButton className="angle-btn angle-btn-sm">
+      <DecideButton className="blog-cta">
         I want to follow Jesus
       </DecideButton>
     </aside>
@@ -153,6 +156,8 @@ type RelatedPostCard = {
   title: string;
   description: string;
   type: BlogPostType;
+  coverImage?: string | null;
+  hasVideo?: boolean;
 };
 
 export function RelatedPosts({ posts }: { posts: RelatedPostCard[] }) {
@@ -165,10 +170,28 @@ export function RelatedPosts({ posts }: { posts: RelatedPostCard[] }) {
       <ul className="blog-related-list">
         {posts.map((post) => (
           <li key={post.slug}>
-            <Link href={`/blog/${post.slug}`} className="blog-post-card">
-              <span className="kind">{post.type === "pillar" ? "Pillar" : "Briefing"}</span>
-              <strong>{post.title}</strong>
-              <span>{post.description}</span>
+            <Link href={`/blog/${post.slug}`} className="blog-related-link">
+              {post.coverImage ? (
+                <span className="blog-related-thumb">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src={post.coverImage}
+                    alt=""
+                    width={160}
+                    height={90}
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </span>
+              ) : null}
+              <span className="blog-related-copy">
+                <span className="blog-badge">
+                  {post.type === "pillar" ? "Pillar" : "Briefing"}
+                  {post.hasVideo ? " · Video" : ""}
+                </span>
+                <strong>{post.title}</strong>
+                <span>{post.description}</span>
+              </span>
             </Link>
           </li>
         ))}
@@ -218,22 +241,125 @@ export function PostCard({
 }: {
   post: Pick<
     BlogPost,
-    "slug" | "title" | "description" | "type" | "datePublished" | "readingMinutes"
+    | "slug"
+    | "title"
+    | "description"
+    | "type"
+    | "datePublished"
+    | "readingMinutes"
+    | "coverImage"
+    | "coverImageAlt"
+    | "hasVideo"
   >;
 }) {
   return (
     <article className="blog-post-card-wrap">
       <Link href={`/blog/${post.slug}`} className="blog-post-card">
-        <span className="kind">{post.type === "pillar" ? "Pillar" : "Briefing"}</span>
-        <h2>{post.title}</h2>
-        <p>{post.description}</p>
-        <p className="blog-post-meta">
-          <time dateTime={post.datePublished}>{post.datePublished}</time>
-          <span aria-hidden="true"> · </span>
-          <span>{post.readingMinutes} min read</span>
-        </p>
+        {post.coverImage ? (
+          <span className="blog-card-media">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src={post.coverImage}
+              alt={post.coverImageAlt || ""}
+              width={640}
+              height={360}
+              loading="lazy"
+              decoding="async"
+            />
+            {post.hasVideo ? (
+              <span className="blog-media-pill">Video</span>
+            ) : null}
+          </span>
+        ) : null}
+        <span className="blog-card-body">
+          <span className="blog-badge">
+            {post.type === "pillar" ? "Pillar" : "Briefing"}
+          </span>
+          <h2>{post.title}</h2>
+          <p className="blog-card-summary">{post.description}</p>
+          <p className="blog-post-meta">
+            <time dateTime={post.datePublished}>
+              {formatBlogDate(post.datePublished)}
+            </time>
+            <span aria-hidden="true"> · </span>
+            <span>{post.readingMinutes} min read</span>
+          </p>
+        </span>
       </Link>
     </article>
+  );
+}
+
+export function ArticleLeadMedia({
+  coverImage,
+  coverImageAlt,
+  coverImageCaption,
+  featuredVideo,
+}: {
+  coverImage: string | null;
+  coverImageAlt: string | null;
+  coverImageCaption: string | null;
+  featuredVideo: BlogVideo | null;
+}) {
+  if (featuredVideo) {
+    return (
+      <section className="blog-lead-media" aria-label="Featured video">
+        <p className="blog-label">Featured video</p>
+        <YouTubeFacade
+          videoId={featuredVideo.id}
+          title={featuredVideo.title}
+          caption={
+            featuredVideo.sourceId
+              ? `${featuredVideo.title} (${featuredVideo.sourceId})`
+              : featuredVideo.title
+          }
+          priority
+        />
+      </section>
+    );
+  }
+
+  if (!coverImage) return null;
+
+  return (
+    <figure className="blog-lead-media blog-lead-image">
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img
+        src={coverImage}
+        alt={coverImageAlt || ""}
+        width={1200}
+        height={675}
+        loading="eager"
+        decoding="async"
+      />
+      {coverImageCaption ? (
+        <figcaption>{coverImageCaption}</figcaption>
+      ) : null}
+    </figure>
+  );
+}
+
+export function RelatedVideos({ videos }: { videos: BlogVideo[] }) {
+  const extras = videos.slice(1);
+  if (extras.length === 0) return null;
+  return (
+    <section className="blog-related-videos" aria-labelledby="blog-related-videos-title">
+      <h2 id="blog-related-videos-title" className="blog-section-title">
+        Watch related videos
+      </h2>
+      <div className="blog-video-grid">
+        {extras.map((video) => (
+          <YouTubeFacade
+            key={video.id}
+            videoId={video.id}
+            title={video.title}
+            caption={
+              video.sourceId ? `${video.title} (${video.sourceId})` : video.title
+            }
+          />
+        ))}
+      </div>
+    </section>
   );
 }
 

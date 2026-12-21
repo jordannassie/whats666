@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { notFound } from "next/navigation";
 import {
   JsonLd,
@@ -78,9 +79,12 @@ export default async function BlogTopicPage({ params }: Props) {
         ]}
       />
       <header className="blog-hero">
-        <p className="kicker">Topic hub</p>
+        <p className="blog-back">
+          <Link href="/blog">← Back to Blog</Link>
+        </p>
+        <p className="blog-label">Topic</p>
         <h1>{topic.title}</h1>
-        <p>{topic.description}</p>
+        <p className="blog-lead">{topic.description}</p>
         <TopicPills active={topic.slug} />
       </header>
 
@@ -99,13 +103,17 @@ export default async function BlogTopicPage({ params }: Props) {
 
       <section className="blog-index-section" aria-labelledby="topic-briefings">
         <h2 id="topic-briefings" className="blog-section-title">
-          Research briefings
+          Daily briefings
         </h2>
-        <div className="blog-card-grid">
-          {briefings.map((post) => (
-            <PostCard key={post.slug} post={post} />
-          ))}
-        </div>
+        {briefings.length > 0 ? (
+          <div className="blog-card-list">
+            {briefings.map((post) => (
+              <PostCard key={post.slug} post={post} />
+            ))}
+          </div>
+        ) : (
+          <p className="blog-empty">No briefings in this topic yet.</p>
+        )}
       </section>
     </main>
   );

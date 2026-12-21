@@ -1,4 +1,5 @@
 import type { BlogTopicSlug } from "@/lib/blog/topics";
+import type { BlogVideo } from "@/lib/blog/youtube";
 
 export type EvidenceClassification =
   | "Verified factual evidence"
@@ -62,9 +63,19 @@ export type BlogPostMeta = {
   related?: string[];
   researchDate?: string;
   researchIds?: string[];
+  /** Optional verified cover image URL (non-YouTube). */
+  image?: string;
+  imageAlt?: string;
+  imageCaption?: string;
 };
 
 export type BlogPost = BlogPostMeta & {
   body: string;
   readingMinutes: number;
+  videos: BlogVideo[];
+  featuredVideo: BlogVideo | null;
+  coverImage: string | null;
+  coverImageAlt: string | null;
+  coverImageCaption: string | null;
+  hasVideo: boolean;
 };
