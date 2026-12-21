@@ -2,11 +2,21 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useId, useState } from "react";
+import { useEffect, useId, useState, type MouseEvent } from "react";
 import { chapters, locales, nav } from "@/content/site";
 import { scrollToId } from "@/lib/scroll";
 import { usePrayer } from "@/components/prayer";
 import { Wordmark } from "@/components/Wordmark";
+
+function resolveNavHref(href: string): string {
+  if (href.startsWith("/")) return href;
+  if (href.startsWith("#")) return `/${href}`;
+  return `/${href}`;
+}
+
+function isHashNav(href: string): boolean {
+  return href.startsWith("#");
+}
 
 export function Header() {
   const pathname = usePathname();
@@ -39,6 +49,21 @@ export function Header() {
     if (pathname === "/") {
       scrollToId(hash);
     }
+  }
+
+  function onHashNavClick(
+    event: MouseEvent<HTMLAnchorElement>,
+    href: string,
+  ) {
+    if (!isHashNav(href)) {
+      setMenuOpen(false);
+      setSearchOpen(false);
+      setOpenGroup(null);
+      setLangOpen(false);
+      return;
+    }
+    if (pathname === "/") event.preventDefault();
+    go(href.slice(1));
   }
 
   const results = chapters.filter((chapter) => {
@@ -86,11 +111,8 @@ export function Header() {
                   {item.children.map((child) => (
                     <Link
                       key={child.href}
-                      href={`/${child.href}`}
-                      onClick={(event) => {
-                        if (pathname === "/") event.preventDefault();
-                        go(child.href.slice(1));
-                      }}
+                      href={resolveNavHref(child.href)}
+                      onClick={(event) => onHashNavClick(event, child.href)}
                     >
                       {child.label}
                     </Link>
@@ -100,12 +122,9 @@ export function Header() {
             ) : (
               <Link
                 key={item.label}
-                href={`/${item.href}`}
+                href={resolveNavHref(item.href)}
                 className="nav-link"
-                onClick={(event) => {
-                  if (pathname === "/") event.preventDefault();
-                  go(item.href.slice(1));
-                }}
+                onClick={(event) => onHashNavClick(event, item.href)}
               >
                 {item.label}
               </Link>
@@ -213,23 +232,17 @@ export function Header() {
           {nav.map((item) => (
             <div key={item.label}>
               <Link
-                href={`/${item.href}`}
-                onClick={(event) => {
-                  if (pathname === "/") event.preventDefault();
-                  go(item.href.slice(1));
-                }}
+                href={resolveNavHref(item.href)}
+                onClick={(event) => onHashNavClick(event, item.href)}
               >
                 {item.label}
               </Link>
               {item.children?.map((child) => (
                 <Link
                   key={child.href}
-                  href={`/${child.href}`}
+                  href={resolveNavHref(child.href)}
                   className="mobile-sub"
-                  onClick={(event) => {
-                    if (pathname === "/") event.preventDefault();
-                    go(child.href.slice(1));
-                  }}
+                  onClick={(event) => onHashNavClick(event, child.href)}
                 >
                   {child.label}
                 </Link>

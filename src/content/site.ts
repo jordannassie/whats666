@@ -3,6 +3,7 @@ export const tagline = "It Was Foretold.";
 export const siteUrl =
   process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/$/, "") || "https://whats666.com";
 export const nextStepUrl = "https://1billion.org";
+export const contactEmail = "jordannassie@gmail.com";
 
 export type Scripture = {
   reference: string;
@@ -348,6 +349,7 @@ export const nav = [
   { label: "The Prophecy", href: "#antichrist" },
   { label: "The Mark", href: "#mark" },
   { label: "Jesus", href: "#return" },
+  { label: "Blog", href: "/blog" },
 ];
 
 export const gospelPoints = [
