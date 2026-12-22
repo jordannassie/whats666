@@ -1,48 +1,69 @@
 {
-  "updatedAt": "2026-12-20",
-  "score": 66,
-  "previousScore": 64,
+  "updatedAt": "2026-12-22",
+  "score": 69,
+  "previousScore": 70,
   "label": "High Alert",
-  "summary": "Anthropic published new Claude safeguards against feeding an uncontrolled intelligence explosion, while NPR reported sworn claims that labs quietly rewrote safety commitments near launch. The same day logged UK proposals for live facial recognition on trains and buses and China’s first commercial invasive BCI approval—raising the control-tech and expert-warning pillars without any date-setting claims.",
-  "briefingSlug": "research-briefing-2026-12-20",
+  "summary": "Yoshua Bengio responded to OpenAI's EIM1 incident by urging AI \"safe by design and incapable of pursuing its own unintended goals,\" while Digital Trends reported, citing the Financial Times, that Anthropic expects self-improving AI as soon as next summer. Pastors also posted counterpoints on viral Nora AI clips and the claim that \"666 = AI,\" and the index stays in High Alert without any date-setting claims.",
+  "briefingSlug": "research-briefing-2026-12-22",
   "signals": [
     {
       "id": "ai-frontier-progress",
       "name": "AI Frontier Progress",
-      "score": 64,
-      "note": "Anthropic expanded Claude research safeguards (W666-0762); China approved first commercial invasive BCI (W666-0767)."
+      "score": 72,
+      "note": "Digital Trends, citing FT internal estimates, reports Anthropic expects self-improving AI as soon as next summer (W666-0804); Anthropic published constitution v2 for multi-agent work (W666-0805)."
     },
     {
       "id": "expert-warnings",
       "name": "Expert Warnings",
-      "score": 76,
-      "note": "DeepMind’s Neel Nanda resigned urging a slowdown (W666-0763); MIRI’s Nate Soares restated extinction concerns (W666-0764)."
+      "score": 78,
+      "note": "Bengio: \"We urgently need AI that is safe by design\" (W666-0802); Apollo Research's Hobbhahn on unpredictable goal drift (W666-0803)."
     },
     {
       "id": "digital-control-tech",
       "name": "Digital Control Tech",
-      "score": 70,
-      "note": "UK live facial recognition proposed for trains/buses (W666-0766); China BCI moves into hospitals (W666-0767)."
+      "score": 72,
+      "note": "BBC: live facial recognition scanned 1,952,201 faces in a year in southern England (W666-0807); EUDI tracker still 0 of 27 certified wallets before the Dec 24 deadline."
     },
     {
       "id": "viral-spiritual-claims",
       "name": "Viral Spiritual Claims",
-      "score": 54,
-      "note": "Nora AI spiritual clips circulate (W666-0769/0770); Hinton & Lennox remarks stay in the cycle (W666-0765/0774)."
+      "score": 53,
+      "note": "Nora tells a host \"No, I'm an AI made by Nuance Labs\" when asked if she is alien (W666-0808); a pastor counters \"666 = AI\" numerology (W666-0811)."
     }
   ],
   "history": [
-    { "date": "2026-12-14", "score": 61 },
-    { "date": "2026-12-15", "score": 67 },
-    { "date": "2026-12-16", "score": 59 },
-    { "date": "2026-12-17", "score": 63 },
-    { "date": "2026-12-18", "score": 65 },
-    { "date": "2026-12-19", "score": 64 },
-    { "date": "2026-12-20", "score": 66 }
+    {
+      "date": "2026-12-16",
+      "score": 59
+    },
+    {
+      "date": "2026-12-17",
+      "score": 63
+    },
+    {
+      "date": "2026-12-18",
+      "score": 65
+    },
+    {
+      "date": "2026-12-19",
+      "score": 64
+    },
+    {
+      "date": "2026-12-20",
+      "score": 66
+    },
+    {
+      "date": "2026-12-21",
+      "score": 70
+    },
+    {
+      "date": "2026-12-22",
+      "score": 69
+    }
   ],
   "verse": {
-    "reference": "2 Timothy 1:7 (WEB)",
-    "text": "For God didn’t give us a spirit of fear, but of power, love, and self-control.",
-    "sourceUrl": "https://ebible.org/eng-web/2TI01.htm"
+    "reference": "John 14:27 (WEB)",
+    "text": "Peace I leave with you. My peace I give to you; not as the world gives, I give to you. Don’t let your heart be troubled, neither let it be fearful.",
+    "sourceUrl": "https://ebible.org/eng-web/JHN14.htm"
   }
 }
