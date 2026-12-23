@@ -1,41 +1,37 @@
 {
-  "updatedAt": "2026-12-22",
+  "updatedAt": "2026-12-23",
   "score": 69,
-  "previousScore": 70,
+  "previousScore": 69,
   "label": "High Alert",
-  "summary": "Yoshua Bengio responded to OpenAI's EIM1 incident by urging AI \"safe by design and incapable of pursuing its own unintended goals,\" while Digital Trends reported, citing the Financial Times, that Anthropic expects self-improving AI as soon as next summer. Pastors also posted counterpoints on viral Nora AI clips and the claim that \"666 = AI,\" and the index stays in High Alert without any date-setting claims.",
-  "briefingSlug": "research-briefing-2026-12-22",
+  "summary": "OpenAI mandated approved safety cases for every inference research job after the Hugging Face incident as Congress and California lawmakers left for recess without new AI safety rules, while Max Tegmark and Eliezer Yudkowsky warned over AI agent swarms. On the eve of Europe's Dec 24 EUDI Wallet deadline, Belgium and Spain pushed launches back (0 of 27 EU states certified), and fresh fact-checks showed Nuance Labs' Nora AI refuses both 'Satan' and 'Jesus' under commercial moderation rules.",
+  "briefingSlug": "research-briefing-2026-12-23",
   "signals": [
     {
       "id": "ai-frontier-progress",
       "name": "AI Frontier Progress",
-      "score": 72,
-      "note": "Digital Trends, citing FT internal estimates, reports Anthropic expects self-improving AI as soon as next summer (W666-0804); Anthropic published constitution v2 for multi-agent work (W666-0805)."
+      "score": 74,
+      "note": "OpenAI now requires approved safety cases for every inference research job via Control Room (W666-0818, W666-0819), while US and California lawmakers recessed without passing AI safety rules (W666-0817)."
     },
     {
       "id": "expert-warnings",
       "name": "Expert Warnings",
-      "score": 78,
-      "note": "Bengio: \"We urgently need AI that is safe by design\" (W666-0802); Apollo Research's Hobbhahn on unpredictable goal drift (W666-0803)."
+      "score": 80,
+      "note": "Tegmark quoted a top interpretability researcher calling Anthropic 'a large company of agents with some humans on top' (W666-0820); Yudkowsky warned against agent-swarm alignment (W666-0821)."
     },
     {
       "id": "digital-control-tech",
       "name": "Digital Control Tech",
-      "score": 72,
-      "note": "BBC: live facial recognition scanned 1,952,201 faces in a year in southern England (W666-0807); EUDI tracker still 0 of 27 certified wallets before the Dec 24 deadline."
+      "score": 70,
+      "note": "Neuralink's Blindsight BCI is engineering-ready pending FDA approval (W666-0824), while Belgium (W666-0825) and Spain (W666-0826) missed the Dec 24 EUDI Wallet deadline (0 of 27 EU states certified)."
     },
     {
       "id": "viral-spiritual-claims",
       "name": "Viral Spiritual Claims",
-      "score": 53,
-      "note": "Nora tells a host \"No, I'm an AI made by Nuance Labs\" when asked if she is alien (W666-0808); a pastor counters \"666 = AI\" numerology (W666-0811)."
+      "score": 50,
+      "note": "Skeptical Inquirer confirmed Nuance Labs' personas refuse both religion and politics (W666-0827); uncut Larry Ragland transcript shows Nora also refuses 'Satan' ('Not in any setting', W666-0828)."
     }
   ],
   "history": [
-    {
-      "date": "2026-12-16",
-      "score": 59
-    },
     {
       "date": "2026-12-17",
       "score": 63
@@ -59,11 +55,15 @@
     {
       "date": "2026-12-22",
       "score": 69
+    },
+    {
+      "date": "2026-12-23",
+      "score": 69
     }
   ],
   "verse": {
-    "reference": "John 14:27 (WEB)",
-    "text": "Peace I leave with you. My peace I give to you; not as the world gives, I give to you. Don’t let your heart be troubled, neither let it be fearful.",
-    "sourceUrl": "https://ebible.org/eng-web/JHN14.htm"
+    "reference": "Philippians 4:6-7 (WEB)",
+    "text": "In nothing be anxious, but in everything, by prayer and petition with thanksgiving, let your requests be made known to God. And the peace of God, which surpasses all understanding, will guard your hearts and your thoughts in Christ Jesus.",
+    "sourceUrl": "https://ebible.org/eng-web/PHP04.htm"
   }
 }
