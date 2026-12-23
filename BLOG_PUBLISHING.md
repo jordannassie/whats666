@@ -203,7 +203,7 @@ Tone: watchfulness without panic—never date-setting, never invented claims.
 2. Confirm the article appears on `/blog`, its topic hubs, `/sitemap.xml`, `/rss.xml`, and `/llms-full.txt`.
 3. If the day includes YouTube source URLs, confirm the article shows a Featured Video facade and the index card shows a thumbnail + Video pill.
 4. Update `content/watch-index.json` for the same research date (score, signals, summary, history, WEB verse).
-5. Commit and deploy (Netlify build: `npm run build`).
+5. Commit and deploy (Netlify build: `npm run build`). `prebuild` writes `src/generated/blog-slugs.json` so missing `/blog/[slug]` URLs return HTTP 404.
 
 ## Routes generated automatically
 
